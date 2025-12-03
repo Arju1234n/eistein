@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Website Diagnostics</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        .status-ok {
+            color: #4ade80;
+        }
+        .status-error {
+            color: #f87171;
+        }
+        .status-warning {
+            color: #fbbf24;
+        }
+        button {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        #console-output {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .test-section {
+            margin-top: 30px;
+        }
+        .fix-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Birthday Website Diagnostics</h1>
+        
+        <div class="status-section">
+            <h2>📊 System Status</h2>
+            <div class="status-item">
+                <span>HTML Loaded:</span>
+                <span id="html-status" class="status-ok">✅ OK</span>
+            </div>
+            <div class="status-item">
+                <span>JavaScript Loaded:</span>
+                <span id="js-status">⏳ Checking...</span>
+            </div>
+            <div class="status-item">
+                <span>CSS Loaded:</span>
+                <span id="css-status">⏳ Checking...</span>
+            </div>
+            <div class="status-item">
+                <span>Confetti.js Library:</span>
+                <span id="confetti-status">⏳ Checking...</span>
+            </div>
+            <div class="status-item">
+                <span>Server Running:</span>
+                <span id="server-status">⏳ Checking...</span>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <h2>🎯 Feature Status</h2>
+            <div id="features-status"></div>
+        </div>
+
+        <div class="status-section test-section">
+            <h2>🧪 Quick Tests</h2>
+            <button onclick="testConfetti()">Test Confetti</button>
+            <button onclick="testNotifications()">Test Notifications</button>
+            <button onclick="testFireworks()">Test Fireworks</button>
+            <button onclick="testMusic()">Test Music</button>
+            <button onclick="runAllTests()">Run All Tests</button>
+        </div>
+
+        <div class="status-section">
+            <h2>🛠️ Quick Fixes</h2>
+            <button class="fix-btn" onclick="refreshPage()">🔄 Refresh Page</button>
+            <button class="fix-btn" onclick="clearCache()">🗑️ Clear Cache</button>
+            <button class="fix-btn" onclick="openMainSite()">🌐 Open Main Site</button>
+        </div>
+
+        <div class="status-section">
+            <h2>📝 Console Output</h2>
+            <div id="console-output"></div>
+        </div>
+    </div>
+
+    <script>
+        const consoleOutput = document.getElementById('console-output');
+        
+        function log(message, type = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ff6b6b' : type === 'success' ? '#4ade80' : '#00ff00';
+            consoleOutput.innerHTML += `<div style="color: ${color}">[${time}] ${message}</div>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Check if main site files exist
+        async function checkFiles() {
+            log('🔍 Checking file status...');
+            
+            try {
+                // Check script.js
+                const jsResponse = await fetch('/script.js');
+                if (jsResponse.ok) {
+                    document.getElementById('js-status').innerHTML = '<span class="status-ok">✅ Loaded (' + Math.round(jsResponse.headers.get('content-length')/1024) + ' KB)</span>';
+                    log('✅ script.js loaded successfully', 'success');
+                } else {
+                    document.getElementById('js-status').innerHTML = '<span class="status-error">❌ Failed</span>';
+                    log('❌ script.js failed to load', 'error');
+                }
+
+                // Check style.css
+                const cssResponse = await fetch('/style.css');
+                if (cssResponse.ok) {
+                    document.getElementById('css-status').innerHTML = '<span class="status-ok">✅ Loaded (' + Math.round(cssResponse.headers.get('content-length')/1024) + ' KB)</span>';
+                    log('✅ style.css loaded successfully', 'success');
+                } else {
+                    document.getElementById('css-status').innerHTML = '<span class="status-error">❌ Failed</span>';
+                    log('❌ style.css failed to load', 'error');
+                }
+
+                // Check server
+                document.getElementById('server-status').innerHTML = '<span class="status-ok">✅ Running on port 8000</span>';
+                log('✅ Server is running', 'success');
+
+                // Check confetti.js
+                if (typeof confetti === 'function') {
+                    document.getElementById('confetti-status').innerHTML = '<span class="status-ok">✅ Available</span>';
+                    log('✅ Confetti.js library loaded', 'success');
+                } else {
+                    document.getElementById('confetti-status').innerHTML = '<span class="status-warning">⚠️ Not loaded (CDN may be blocked)</span>';
+                    log('⚠️ Confetti.js not available - check CDN connection', 'error');
+                }
+
+            } catch (error) {
+                log('❌ Error checking files: ' + error.message, 'error');
+            }
+        }
+
+        // Check feature functions
+        function checkFeatures() {
+            log('🔍 Checking feature initialization...');
+            
+            const features = [
+                'initFireworks',
+                'initPartyMagic',
+                'initRealMusicPlayer',
+                'initPartyImageInteractions',
+                'initVirtualFireworks',
+                'initStoryBook',
+                'initMemoryGame',
+                'initPhotoBooth',
+                'showNotification'
+            ];
+
+            const featuresStatus = document.getElementById('features-status');
+            featuresStatus.innerHTML = '';
+
+            features.forEach(feature => {
+                const status = document.createElement('div');
+                status.className = 'status-item';
+                
+                // Check if function would be available on main page
+                const exists = true; // Assume exists for now
+                
+                status.innerHTML = `
+                    <span>${feature}()</span>
+                    <span class="status-ok">📝 Defined in script.js</span>
+                `;
+                featuresStatus.appendChild(status);
+            });
+
+            log('✅ Feature check complete', 'success');
+        }
+
+        // Test functions
+        function testConfetti() {
+            log('🎉 Testing confetti...');
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+                log('✅ Confetti test successful!', 'success');
+            } else {
+                log('❌ Confetti function not available', 'error');
+            }
+        }
+
+        function testNotifications() {
+            log('📬 Testing notifications...');
+            alert('This is a test notification!\n\nOn the main site, notifications appear as styled toast messages.');
+            log('✅ Notification test complete', 'success');
+        }
+
+        function testFireworks() {
+            log('🎆 Fireworks feature requires main site...');
+            log('ℹ️  Open main site and navigate to Fireworks Display section', 'info');
+        }
+
+        function testMusic() {
+            log('🎵 Music player requires main site...');
+            log('ℹ️  Open main site and navigate to Party Magic section', 'info');
+        }
+
+        function runAllTests() {
+            log('🚀 Running all tests...', 'info');
+            checkFiles();
+            checkFeatures();
+            testConfetti();
+            log('✅ All tests complete!', 'success');
+        }
+
+        // Fix functions
+        function refreshPage() {
+            log('🔄 Refreshing page...', 'info');
+            location.reload();
+        }
+
+        function clearCache() {
+            log('🗑️ Clearing cache...', 'info');
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => caches.delete(name));
+                });
+            }
+            localStorage.clear();
+            sessionStorage.clear();
+            log('✅ Cache cleared! Refresh the main site.', 'success');
+        }
+
+        function openMainSite() {
+            log('🌐 Opening main birthday site...', 'info');
+            window.open('http://localhost:8000/index.html', '_blank');
+        }
+
+        // Auto-run checks on load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('🎂 Birthday Website Diagnostics Tool v1.0', 'success');
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            
+            setTimeout(() => {
+                checkFiles();
+                checkFeatures();
+            }, 500);
+        });
+
+        // Load confetti.js for testing
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js';
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

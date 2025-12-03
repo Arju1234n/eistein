@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive birthday celebration featuring 49+ unique experiences, games, and surprises!" />
+  <title>🎉 Aryan's Epic Birthday Celebration! 🎂</title>
+  <!-- Google Fonts: Poppins for text, Pacifico for playful headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle Text Canvas -->
+  <canvas id="particle-canvas" style="display: none;"></canvas>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="help-modal" style="display: none;">
+    <div class="help-modal-content">
+      <span class="help-modal-close">&times;</span>
+      <h2>🎉 Features Guide</h2>
+      <div class="help-sections">
+        <div class="help-section">
+          <h3>🎨 Visual Effects</h3>
+          <ul>
+            <li><strong>Confetti</strong> - Click "Celebrate" button</li>
+            <li><strong>Fireworks</strong> - Click fireworks button</li>
+            <li><strong>Snowfall</strong> - Toggle snow effect</li>
+            <li><strong>Balloons</strong> - Float balloons animation</li>
+            <li><strong>Sparkles</strong> - Twinkling stars overlay</li>
+            <li><strong>Emoji Rain</strong> - Celebration emoji falling</li>
+            <li><strong>Disco Mode</strong> - Animated backgrounds</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3>🎮 Interactive Games</h3>
+          <ul>
+            <li><strong>Birthday Trivia</strong> - Test your friendship!</li>
+            <li><strong>Memory Match</strong> - Find matching pairs</li>
+            <li><strong>Spin the Wheel</strong> - Win fun prizes</li>
+            <li><strong>3D Gallery</strong> - Flip cards to reveal</li>
+            <li><strong>Particle Text</strong> - Mesmerizing animations</li>
+            <li><strong>Blow Candles</strong> - In Fun Facts section</li>
+            <li><strong>Wish Wall</strong> - Click hearts to reveal</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3>✨ Secret Features</h3>
+          <ul>
+            <li><strong>Photo Booth</strong> - Add filters & stickers!</li>
+            <li><strong>Cursor Trail</strong> - Double-click anywhere!</li>
+            <li><strong>Konami Code</strong> - ↑↑↓↓←→←→BA</li>
+            <li><strong>Hover Effects</strong> - On countdown</li>
+            <li><strong>Parallax Scroll</strong> - Depth as you scroll</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3>🎨 Themes</h3>
+          <ul>
+            <li>Magical Purple (Default)</li>
+            <li>Ocean Breeze</li>
+            <li>Sunset Dreams</li>
+            <li>Cosmic Galaxy</li>
+            <li>Rainbow Party</li>
+          </ul>
+        </div>
+      </div>
+      <p class="help-tip">💡 <strong>Pro Tip:</strong> Try combining multiple effects for maximum celebration! Double-click for cursor trail, activate Disco Mode, and launch fireworks! 🎊</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="brand" href="#hero">🎉 Aryan's Big Day</a>
+      <nav class="nav-links">
+        <a href="#hero">🏠 Home</a>
+        <a href="#countdown">⏰ Countdown</a>
+        <a href="#memories">📸 Memories</a>
+        <a href="#message">💌 Message</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="section hero">
+      <div class="container hero-inner">
+        <!-- Heading and subheading will be dynamically filled from script.js using FRIEND_NAME -->
+        <h1 id="hero-title" class="hero-title">[FRIEND_NAME]'s Birthday Experience! 🎂</h1>
+        <p id="hero-subtitle" class="hero-subtitle">December 3rd, 2025 - Let's Celebrate!</p>
+        <!-- Short message from [YOUR_NAME] (also set via JS for easy editing) -->
+        <p id="hero-message" class="hero-message">From [YOUR_NAME] — An interactive celebration featuring 43+ unique experiences!</p>
+        <button id="celebrate-btn" class="btn-primary">Start Celebrating 🎉</button>
+        <button id="fireworks-btn" class="btn-primary">🎆 Fireworks Show</button>
+        
+        <!-- Experience Controls -->
+        <div class="controls">
+          <button id="btn-music" class="btn-secondary" aria-pressed="false">🎵 Play Birthday Chimes</button>
+          <button id="btn-snow" class="btn-secondary" aria-pressed="false">❄️ Toggle Snowfall</button>
+          <button id="btn-balloons" class="btn-secondary" aria-pressed="false">🎈 Float Balloons</button>
+          <button id="btn-sparkles" class="btn-secondary" aria-pressed="false">✨ Sparkle Mode</button>
+          <button id="btn-emoji-rain" class="btn-secondary" aria-pressed="false">🎊 Emoji Rain</button>
+          <button id="btn-disco" class="btn-secondary" aria-pressed="false">🕺 Disco Mode</button>
+          <button id="btn-trivia" class="btn-secondary">🎯 Birthday Trivia</button>
+          <button id="btn-particle-text" class="btn-secondary">🌟 Particle Magic</button>
+          <button id="btn-3d-gallery" class="btn-secondary">🔄 3D Gallery</button>
+          <button id="btn-wheel" class="btn-secondary">🎡 Spin the Wheel</button>
+          <button id="btn-photo-booth" class="btn-secondary">📷 Photo Booth</button>
+          <button id="btn-cake-cutting" class="btn-secondary">🎂 Cut the Cake</button>
+          <button id="btn-gift-unwrap" class="btn-secondary">🎁 Unwrap Gifts</button>
+          <button id="btn-birthday-song" class="btn-secondary">🎵 Birthday Song</button>
+          <button id="btn-voice-wishes" class="btn-secondary">🎤 Voice Wishes</button>
+          <button id="btn-wish-wall" class="btn-secondary">💬 Wish Wall</button>
+          <button id="btn-personality-quiz" class="btn-secondary">🎭 Personality Quiz</button>
+          <button id="btn-fortune-cookie" class="btn-secondary">🥠 Fortune Cookie</button>
+          <button id="btn-time-capsule" class="btn-secondary">⏳ Time Capsule</button>
+          <button id="btn-balloon-pop" class="btn-secondary">🎈 Balloon Pop AR</button>
+          <button id="btn-virtual-fireworks" class="btn-secondary">🎆 Virtual Fireworks</button>
+          <button id="btn-story-book" class="btn-secondary">📖 Story Book</button>
+          <button id="btn-music-composer" class="btn-secondary">🎹 Music Composer</button>
+          <button id="btn-magic-8ball" class="btn-secondary">🔮 Magic 8-Ball</button>
+          <button id="btn-mood-meter" class="btn-secondary">😊 Mood Meter</button>
+          <button id="btn-word-cloud" class="btn-secondary">☁️ Word Cloud</button>
+          <button id="btn-ai-compliment" class="btn-secondary">🤖 AI Compliment</button>
+          <button id="btn-birthday-bingo" class="btn-secondary">🎯 Birthday Bingo</button>
+          <button id="btn-scratch-card" class="btn-secondary">💳 Scratch Card</button>
+          <button id="btn-memory-lane" class="btn-secondary">🛤️ Memory Lane</button>
+          <button id="btn-birthday-wishes-tree" class="btn-secondary">🌳 Wishes Tree</button>
+          <button id="btn-confetti-cannon" class="btn-secondary">🎊 Confetti Cannon</button>
+          <label class="select-wrap" aria-label="Theme">
+            <select id="theme-select">
+              <option value="classic">🎨 Magical Purple</option>
+              <option value="ocean">🌊 Ocean Breeze</option>
+              <option value="sunset">🌅 Sunset Dreams</option>
+              <option value="galaxy">🌌 Cosmic Galaxy</option>
+              <option value="rainbow">🌈 Rainbow Party</option>
+            </select>
+          </label>
+          <button id="btn-calendar" class="btn-secondary">📅 Save the Date</button>
+          <button id="btn-share" class="btn-secondary">🔗 Share the Joy</button>
+          <button id="btn-surprise" class="btn-secondary">🎁 Surprise Me!</button>
+          <button id="btn-help" class="btn-secondary">❓ Features Guide</button>
+        </div>
+      </div>
+      <!-- Festive balloons background -->
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="balloon b3"></span>
+        <span class="balloon b4"></span>
+        <span class="balloon b5"></span>
+        <span class="balloon b6"></span>
+      </div>
+      <!-- Floating Images Around Hero -->
+      <div class="hero-images">
+        <!-- Top Left -->
+        <div class="hero-image-item rotating glow-purple" style="top: 10%; left: 5%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Birthday Memory" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Top Right -->
+        <div class="hero-image-item floating glow-pink" style="top: 8%; right: 5%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Celebration" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Middle Left -->
+        <div class="hero-image-item bouncing glow-blue" style="top: 45%; left: 3%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Fun Times" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Middle Right -->
+        <div class="hero-image-item pulsing glow-gold" style="top: 50%; right: 3%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Joy" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Bottom Left -->
+        <div class="hero-image-item rotating glow-green" style="bottom: 15%; left: 8%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Memories" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Bottom Right -->
+        <div class="hero-image-item floating glow-purple" style="bottom: 12%; right: 8%;">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Love" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Center Top -->
+        <div class="hero-image-item bouncing glow-pink" style="top: 5%; left: 50%; transform: translateX(-50%);">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Celebration" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+        <!-- Center Bottom -->
+        <div class="hero-image-item pulsing glow-gold" style="bottom: 5%; left: 50%; transform: translateX(-50%);">
+          <div class="image-glow"></div>
+          <img src="image/WhatsApp Image 2025-12-03 at 23.01.39.jpeg" alt="Party Time" class="hero-img">
+          <div class="sparkle-effect"></div>
+        </div>
+      </div>
+    </section>
+    <div class="shape-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0V46.29c47.79,22.2,103.55,35.15,162,36,87.38,1.21,172.72-16.36,258-28,97.48-13.33,188-21.48,284-3,120.21,22.57,227.67,74,343,86,69.55,7.38,136.85-.49,199-19V0Z" class="shape-fill"></path>
+      </svg>
+    </div>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="section countdown reveal">
+      <div class="container">
+        <h2 class="section-title">Countdown to 3 December 2025</h2>
+        <div class="timer-grid" aria-label="Countdown Timer">
+          <div class="timer-box">
+            <span id="days" class="timer-number">0</span>
+            <span class="timer-label">Days</span>
+          </div>
+          <div class="timer-box">
+            <span id="hours" class="timer-number">0</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <div class="timer-box">
+            <span id="minutes" class="timer-number">0</span>
+            <span class="timer-label">Minutes</span>
+          </div>
+          <div class="timer-box">
+            <span id="seconds" class="timer-number">0</span>
+            <span class="timer-label">Seconds</span>
+          </div>
+        </div>
+        <p id="countdown-note" class="countdown-note">Counting down to your big day, [FRIEND_NAME]!</p>
+        
+        <!-- Birthday Quote -->
+        <div class="birthday-quote">
+          <p id="quote-text" class="quote-text">"Age is merely the number of years the world has been enjoying you!"</p>
+          <button id="new-quote-btn" class="btn-quote">New Quote 💭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Birthday Facts -->
+    <section id="fun-facts" class="section fun-facts reveal">
+      <div class="container">
+        <h2 class="section-title">🎂 Birthday Magic ✨</h2>
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-icon">🎁</div>
+            <h3>Your Lucky Number</h3>
+            <p id="lucky-number" class="fact-value">7</p>
+            <button class="btn-small" onclick="generateLuckyNumber()">New Number</button>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🎨</div>
+            <h3>Your Birthday Color</h3>
+            <p id="birthday-color" class="fact-value">Purple</p>
+            <div id="color-preview" class="color-preview"></div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">⭐</div>
+            <h3>Days Until Birthday</h3>
+            <p id="days-count" class="fact-value">17</p>
+          </div>
+          <div class="fact-card interactive-cake">
+            <div class="fact-icon">🎂</div>
+            <h3>Virtual Birthday Cake!</h3>
+            <div class="cake-container">
+              <div class="cake">
+                <div class="candle" id="candle1"><div class="flame"></div></div>
+                <div class="candle" id="candle2"><div class="flame"></div></div>
+                <div class="candle" id="candle3"><div class="flame"></div></div>
+              </div>
+            </div>
+            <button class="btn-small" id="blow-candles">💨 Blow Candles</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about reveal">
+      <div class="container">
+        <h2 class="section-title">Why You're Awesome</h2>
+        <p class="about-text">
+          <!-- Edit this paragraph to describe your friend in your own words -->
+          Aryan brings genuine energy to every room he enters. Whether it's through infectious laughter, creative ideas, 
+          or just being an awesome friend who shows up when it matters - you make life better for everyone around you. 
+          A true original who isn't afraid to chase dreams and help others do the same.
+          Here's what makes you stand out:
+        </p>
+        <div class="tags">
+          <span class="tag">💛 Authentic & Real</span>
+          <span class="tag">🌟 Goal Getter</span>
+          <span class="tag">😄 Positive Vibes</span>
+          <span class="tag">🎨 Creative Mind</span>
+          <span class="tag">🚀 Adventure Seeker</span>
+          <span class="tag">💪 Resilient Spirit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories / Gallery Section -->
+    <section id="memories" class="section memories reveal">
+      <div class="container">
+        <h2 class="section-title">Photo Gallery</h2>
+        <button id="toggle-3d-gallery" class="btn-primary" style="margin-bottom: 2rem;">🔄 Switch to 3D Experience</button>
+        
+        <!-- 3D Flip Gallery (Initially Hidden) -->
+        <div class="flip-gallery" id="flip-gallery" style="display: none;">
+          <div class="flip-card" data-image="images/memory1.svg" data-caption="That time we laughed till it hurt">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory1.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">That time we laughed till it hurt</p>
+                <p class="flip-date">📅 A memory to cherish</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory2.svg" data-caption="A perfect sunset together">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory2.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">A perfect sunset together</p>
+                <p class="flip-date">🌅 Golden moments</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory3.svg" data-caption="Coffee and deep talks">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory3.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">Coffee and deep talks</p>
+                <p class="flip-date">☕ Heart to heart</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory4.svg" data-caption="The epic road trip">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory4.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">The epic road trip</p>
+                <p class="flip-date">🚗 Adventure time</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory5.svg" data-caption="Birthday bash last year">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory5.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">Birthday bash last year</p>
+                <p class="flip-date">🎂 Celebration mode</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory6.svg" data-caption="Dancing under the stars">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory6.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">Dancing under the stars</p>
+                <p class="flip-date">✨ Magical night</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory7.svg" data-caption="Our favorite ice cream spot">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory7.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">Our favorite ice cream spot</p>
+                <p class="flip-date">🍦 Sweet treats</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-image="images/memory8.svg" data-caption="The adventure continues...">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-photo" style="background-image: url('images/memory8.svg');"></div>
+              </div>
+              <div class="flip-card-back">
+                <p class="flip-caption">The adventure continues...</p>
+                <p class="flip-date">🎊 More to come</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Trivia Game Section -->
+    <section id="trivia" class="section trivia reveal" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎯 Birthday Trivia Challenge</h2>
+        <div class="trivia-container">
+          <div class="trivia-question" id="trivia-question">
+            <p class="question-text" id="question-text">Ready to test how well you know your friendship?</p>
+            <div class="trivia-options" id="trivia-options"></div>
+            <button class="btn-primary" id="trivia-next">Start Quiz 🚀</button>
+          </div>
+          <div class="trivia-score">
+            <p>Score: <span id="trivia-score">0</span> / <span id="trivia-total">0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spin the Wheel Section -->
+    <section id="wheel-section" class="section wheel-section reveal" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎡 Birthday Wheel of Fun</h2>
+        <div class="wheel-container">
+          <canvas id="wheel-canvas" width="400" height="400"></canvas>
+          <button class="btn-primary spin-button" id="spin-wheel-btn">SPIN THE WHEEL! 🎯</button>
+          <div class="wheel-result" id="wheel-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Booth Section -->
+    <section id="photo-booth" class="section photo-booth-section reveal" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">📷 Virtual Photo Booth</h2>
+        <div class="photo-booth-container">
+          <div class="booth-camera">
+            <div class="booth-preview" id="booth-preview">
+              <div class="booth-frame" id="booth-frame">
+                <p class="booth-placeholder">🎂 Click "Choose Photo" or use effects! 📸</p>
+              </div>
+              <div class="booth-overlay" id="booth-overlay"></div>
+            </div>
+            <input type="file" id="photo-input" accept="image/*" style="display: none;">
+          </div>
+          <div class="booth-controls">
+            <button class="btn-secondary" id="choose-photo-btn">📁 Choose Photo</button>
+            <button class="btn-secondary" id="add-text-btn">📝 Add Text</button>
+            <button class="btn-secondary" id="add-sticker-btn">🎈 Add Sticker</button>
+            <button class="btn-secondary" id="add-filter-btn">🎨 Apply Filter</button>
+            <button class="btn-primary" id="download-photo-btn">💾 Download</button>
+          </div>
+          <div class="sticker-panel" id="sticker-panel" style="display: none;">
+            <button class="sticker-btn" data-sticker="🎂">🎂</button>
+            <button class="sticker-btn" data-sticker="🎉">🎉</button>
+            <button class="sticker-btn" data-sticker="🎈">🎈</button>
+            <button class="sticker-btn" data-sticker="🎁">🎁</button>
+            <button class="sticker-btn" data-sticker="✨">✨</button>
+            <button class="sticker-btn" data-sticker="🌟">🌟</button>
+            <button class="sticker-btn" data-sticker="💖">💖</button>
+            <button class="sticker-btn" data-sticker="🎊">🎊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cake Cutting Section -->
+    <section id="cake-cutting" class="section cake-cutting-section reveal" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎂 Interactive Cake Cutting</h2>
+        <div class="cake-cutting-container">
+          <div class="cake-ceremony">
+            <div class="big-cake" id="big-cake">
+              <div class="cake-layer cake-layer-3">
+                <div class="cake-candles" id="cake-candles-container">
+                  <div class="big-candle" data-candle="1"><div class="big-flame"></div></div>
+                  <div class="big-candle" data-candle="2"><div class="big-flame"></div></div>
+                  <div class="big-candle" data-candle="3"><div class="big-flame"></div></div>
+                  <div class="big-candle" data-candle="4"><div class="big-flame"></div></div>
+                  <div class="big-candle" data-candle="5"><div class="big-flame"></div></div>
+                </div>
+              </div>
+              <div class="cake-layer cake-layer-2"></div>
+              <div class="cake-layer cake-layer-1"></div>
+            </div>
+            <div class="cake-knife" id="cake-knife">🔪</div>
+          </div>
+          <div class="cake-controls">
+            <button class="btn-primary" id="light-candles-btn">🕯️ Light All Candles</button>
+            <button class="btn-primary" id="make-wish-btn" disabled>💫 Make a Wish</button>
+            <button class="btn-primary" id="blow-candles-ceremony">💨 Blow Candles</button>
+            <button class="btn-primary" id="cut-cake-btn" disabled>🔪 Cut the Cake!</button>
+          </div>
+          <div class="cake-slices" id="cake-slices"></div>
+          <p class="cake-message" id="cake-message">Light the candles to begin the ceremony! 🕯️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Unwrapping Section -->
+    <section id="gift-unwrap" class="section gift-section reveal" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎁 Unwrap Your Gifts</h2>
+        <div class="gift-container">
+          <div class="gifts-grid" id="gifts-grid">
+            <!-- Gifts will be generated by JavaScript -->
+          </div>
+          <div class="unwrapped-gifts" id="unwrapped-gifts">
+            <h3>Unwrapped Gifts:</h3>
+            <div class="unwrapped-list" id="unwrapped-list"></div>
+          </div>
+          <button class="btn-primary" id="reset-gifts-btn">🎁 New Gifts</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Song Player -->
+    <div id="song-player" class="song-player" style="display: none;">
+      <div class="song-player-content">
+        <span class="song-close" id="song-close">&times;</span>
+        <h3>🎵 Happy Birthday Song 🎵</h3>
+        <div class="music-visualizer" id="music-visualizer">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <div class="song-lyrics" id="song-lyrics"></div>
+        <div class="song-controls">
+          <button class="btn-primary" id="play-song-btn">▶️ Play</button>
+          <button class="btn-secondary" id="pause-song-btn">⏸️ Pause</button>
+          <button class="btn-secondary" id="stop-song-btn">⏹️ Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Particle Text Canvas -->
+    <canvas id="particle-canvas" style="display: none;"></canvas>
+
+    <!-- Wish Wall Section -->
+    <section id="wish-wall" class="section wish-wall reveal">
+      <div class="container">
+        <h2 class="section-title">💌 Birthday Wish Wall</h2>
+        <p class="section-description">Tap the hearts to reveal hidden wishes! ❤️</p>
+        <div class="wishes-container" id="wishes-container">
+          <!-- Wishes will be generated by JavaScript -->
+        </div>
+        <button id="add-wish-heart" class="btn-primary">Add a Wish Heart 💖</button>
+      </div>
+    </section>
+
+    <!-- Message Section -->
+    <section id="message" class="section message reveal">
+      <div class="container">
+        <h2 class="section-title">A Special Message</h2>
+        <div class="message-card">
+          <p id="special-message">
+            Dear [FRIEND_NAME], you make life brighter just by being in it. May your birthday be as wonderful as you are.
+            Here's to many more laughs, adventures, and memories! — [YOUR_NAME]
+          </p>
+        </div>
+
+        <!-- Non-functional Form: shows a thank-you message on submit -->
+        <form id="wish-form" class="wish-form" autocomplete="off">
+          <div class="form-row">
+            <label for="wish-name">Name</label>
+            <input id="wish-name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-row">
+            <label for="wish-text">Your Wish</label>
+            <textarea id="wish-text" placeholder="Write your birthday wish here" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Your Blessings</button>
+          <p id="wish-thanks" class="wish-thanks" aria-live="polite" hidden>Thank you for your wishes!</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Birthday Wish Card & Gift Section -->
+    <section id="wish-gift" class="section wish-gift reveal">
+      <div class="container">
+        <h2 class="section-title">🎁 Special Wish Card & Gift</h2>
+        <p class="section-description">A heartfelt message just for you!</p>
+        
+        <div class="wish-card-wrapper">
+          <!-- Wish Card -->
+          <div class="birthday-wish-card">
+            <div class="card-front">
+              <div class="card-decoration">
+                <span class="sparkle">✨</span>
+                <span class="sparkle">⭐</span>
+                <span class="sparkle">🌟</span>
+              </div>
+              <h3 class="card-title">Happy Birthday!</h3>
+              <p class="card-subtitle">To someone truly special</p>
+              <div class="card-graphic">
+                <div class="birthday-cake-icon">🎂</div>
+                <div class="balloons-group">🎈🎈🎈</div>
+              </div>
+              <button class="btn-open-card">Open Card →</button>
+            </div>
+            
+            <div class="card-inside" style="display: none;">
+              <div class="card-message">
+                <h4>Dear Aryan,</h4>
+                <p>
+                  On this special day, I want you to know how much you mean to me. 
+                  Your kindness, laughter, and friendship have made life so much brighter. 
+                  May this year bring you endless joy, new adventures, and all the happiness you deserve.
+                </p>
+                <p>
+                  Here's to another year of amazing memories together! 
+                  Keep shining, keep smiling, and never stop being the incredible person you are.
+                </p>
+                <p class="card-signature">
+                  With love and best wishes,<br>
+                  <strong>Arjun</strong> 💝
+                </p>
+              </div>
+              <button class="btn-close-card">← Close Card</button>
+            </div>
+          </div>
+
+          <!-- Gift Box -->
+          <div class="gift-box-wrapper">
+            <div class="gift-box" id="gift-box">
+              <div class="gift-lid">
+                <div class="gift-bow">🎀</div>
+              </div>
+              <div class="gift-base">
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+              </div>
+            </div>
+            <p class="gift-instruction">Click the gift to unwrap! 🎁</p>
+            
+            <div class="gift-content" id="gift-content" style="display: none;">
+              <div class="revealed-gift">
+                <div class="gift-emoji">🌟</div>
+                <h4>Your Special Gift:</h4>
+                <p class="gift-message">A year full of love, laughter, and unforgettable moments!</p>
+                <div class="gift-items">
+                  <div class="gift-item">💖 Endless happiness</div>
+                  <div class="gift-item">🌈 Colorful adventures</div>
+                  <div class="gift-item">✨ Dreams come true</div>
+                  <div class="gift-item">🎉 Joyful celebrations</div>
+                </div>
+                <button class="btn-rewrap-gift">🎁 Wrap Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Countdown Clock -->
+    <section id="birthday-clock" class="section birthday-clock reveal">
+      <div class="container">
+        <h2 class="section-title">⏰ Birthday Countdown Clock</h2>
+        <p class="section-description">Every second counts until your special moment!</p>
+        <div class="clock-display">
+          <div class="clock-segment">
+            <div class="clock-value" id="clock-months">00</div>
+            <div class="clock-label">Months</div>
+          </div>
+          <div class="clock-separator">:</div>
+          <div class="clock-segment">
+            <div class="clock-value" id="clock-days">00</div>
+            <div class="clock-label">Days</div>
+          </div>
+          <div class="clock-separator">:</div>
+          <div class="clock-segment">
+            <div class="clock-value" id="clock-hours">00</div>
+            <div class="clock-label">Hours</div>
+          </div>
+          <div class="clock-separator">:</div>
+          <div class="clock-segment">
+            <div class="clock-value" id="clock-minutes">00</div>
+            <div class="clock-label">Minutes</div>
+          </div>
+          <div class="clock-separator">:</div>
+          <div class="clock-segment">
+            <div class="clock-value" id="clock-seconds">00</div>
+            <div class="clock-label">Seconds</div>
+          </div>
+        </div>
+        <div class="clock-message" id="clock-message">🎂 Almost time to celebrate!</div>
+      </div>
+    </section>
+
+    <!-- Virtual Birthday Cake Builder -->
+    <section id="cake-builder" class="section cake-builder reveal">
+      <div class="container">
+        <h2 class="section-title">🎂 Build Your Dream Cake</h2>
+        <p class="section-description">Design a custom birthday cake just the way you like it!</p>
+        <div class="cake-builder-wrapper">
+          <div class="cake-preview">
+            <div class="cake-layers" id="cake-layers">
+              <div class="cake-layer layer-base"></div>
+            </div>
+            <div class="cake-candles" id="cake-candles"></div>
+            <div class="cake-toppings" id="cake-toppings"></div>
+          </div>
+          <div class="cake-controls">
+            <div class="control-group">
+              <h4>🎨 Cake Flavor</h4>
+              <button class="cake-btn" data-flavor="chocolate">🍫 Chocolate</button>
+              <button class="cake-btn" data-flavor="vanilla">🍦 Vanilla</button>
+              <button class="cake-btn" data-flavor="strawberry">🍓 Strawberry</button>
+              <button class="cake-btn" data-flavor="rainbow">🌈 Rainbow</button>
+            </div>
+            <div class="control-group">
+              <h4>🕯️ Candles</h4>
+              <button class="cake-btn" data-action="add-candle">Add Candle</button>
+              <button class="cake-btn" data-action="remove-candle">Remove Candle</button>
+              <button class="cake-btn" data-action="light-candles">🔥 Light All</button>
+            </div>
+            <div class="control-group">
+              <h4>🍰 Layers</h4>
+              <button class="cake-btn" data-action="add-layer">Add Layer</button>
+              <button class="cake-btn" data-action="remove-layer">Remove Layer</button>
+            </div>
+            <div class="control-group">
+              <h4>✨ Toppings</h4>
+              <button class="cake-btn" data-topping="🍒">Cherries</button>
+              <button class="cake-btn" data-topping="🍓">Strawberries</button>
+              <button class="cake-btn" data-topping="⭐">Stars</button>
+              <button class="cake-btn" data-topping="🌸">Flowers</button>
+            </div>
+            <button class="btn-primary" id="finish-cake">🎉 Finish Cake!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Fortune Teller -->
+    <section id="fortune-teller" class="section fortune-teller reveal">
+      <div class="container">
+        <h2 class="section-title">🔮 Birthday Fortune Teller</h2>
+        <p class="section-description">What does this year have in store for you?</p>
+        <div class="fortune-wrapper">
+          <div class="crystal-ball" id="crystal-ball">
+            <div class="crystal-glow"></div>
+            <div class="crystal-shine"></div>
+            <div class="fortune-text" id="fortune-text">Click the crystal ball...</div>
+          </div>
+          <button class="btn-primary" id="get-fortune">✨ Reveal Your Fortune</button>
+          <div class="fortune-history">
+            <h4>Past Fortunes:</h4>
+            <div id="fortune-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Quiz -->
+    <section id="birthday-quiz" class="section birthday-quiz reveal">
+      <div class="container">
+        <h2 class="section-title">🧠 Birthday Personality Quiz</h2>
+        <p class="section-description">Discover your birthday personality type!</p>
+        <div class="quiz-container" id="quiz-container">
+          <div class="quiz-question" id="quiz-question">
+            <h3>Loading question...</h3>
+          </div>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Options will be generated by JavaScript -->
+          </div>
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="quiz-progress"></div>
+            </div>
+            <p class="progress-text"><span id="current-question">1</span> of <span id="total-questions">5</span></p>
+          </div>
+          <div class="quiz-result" id="quiz-result" style="display: none;">
+            <div class="result-emoji" id="result-emoji">🎉</div>
+            <h3 id="result-title">Your Birthday Personality</h3>
+            <p id="result-description">Description here...</p>
+            <button class="btn-primary" id="retake-quiz">Take Quiz Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Wishes Jar -->
+    <section id="wishes-jar" class="section wishes-jar reveal">
+      <div class="container">
+        <h2 class="section-title">🫙 Birthday Wishes Jar</h2>
+        <p class="section-description">Add your wishes and watch them fill the jar!</p>
+        <div class="jar-wrapper">
+          <div class="glass-jar">
+            <div class="jar-lid">
+              <div class="lid-top"></div>
+              <div class="lid-ring"></div>
+            </div>
+            <div class="jar-body">
+              <div class="jar-wishes" id="jar-wishes"></div>
+            </div>
+            <div class="jar-base"></div>
+          </div>
+          <div class="jar-controls">
+            <input type="text" id="wish-jar-input" placeholder="Type your wish..." maxlength="50">
+            <button class="btn-primary" id="add-wish-jar">Add Wish 💫</button>
+            <p class="wish-count">Wishes in jar: <span id="wish-jar-count">0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Slot Machine -->
+    <section id="slot-machine" class="section">
+      <div class="container">
+        <h2 class="section-title">🎰 Birthday Slot Machine</h2>
+        <p>Spin to win birthday surprises!</p>
+        <div class="slot-machine-wrapper">
+          <div class="slot-machine">
+            <div class="slot-reels">
+              <div class="slot-reel" id="reel1">
+                <div class="slot-symbol">🎂</div>
+              </div>
+              <div class="slot-reel" id="reel2">
+                <div class="slot-symbol">🎁</div>
+              </div>
+              <div class="slot-reel" id="reel3">
+                <div class="slot-symbol">🎉</div>
+              </div>
+            </div>
+            <button class="slot-spin-btn" id="spin-btn">🎰 SPIN 🎰</button>
+          </div>
+          <div class="slot-result" id="slot-result"></div>
+          <div class="slot-prizes">
+            <h3>Prize Table 🏆</h3>
+            <div class="prize-item">🎂 🎂 🎂 = Big Birthday Surprise!</div>
+            <div class="prize-item">🎁 🎁 🎁 = Mystery Gift!</div>
+            <div class="prize-item">🎉 🎉 🎉 = Party Mode!</div>
+            <div class="prize-item">🎈 🎈 🎈 = Balloon Shower!</div>
+            <div class="prize-item">⭐ ⭐ ⭐ = Lucky Star!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Puzzle Game -->
+    <section id="puzzle-game" class="section">
+      <div class="container">
+        <h2 class="section-title">🧩 Birthday Puzzle</h2>
+        <p>Solve the puzzle to reveal a special message!</p>
+        <div class="puzzle-wrapper">
+          <div class="puzzle-board" id="puzzle-board"></div>
+          <div class="puzzle-controls">
+            <button class="btn-primary" id="shuffle-puzzle">🔀 Shuffle</button>
+            <button class="btn-secondary" id="solve-puzzle">✨ Auto Solve</button>
+            <p class="puzzle-moves">Moves: <span id="move-count">0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Fireworks Display -->
+    <section id="fireworks-display" class="section">
+      <div class="container">
+        <h2 class="section-title">🎆 Fireworks Display</h2>
+        <p>Click anywhere to launch fireworks!</p>
+        <div class="fireworks-wrapper">
+          <canvas id="fireworks-canvas"></canvas>
+          <div class="fireworks-controls">
+            <button class="btn-primary" id="auto-fireworks">🎆 Auto Show</button>
+            <button class="btn-secondary" id="stop-fireworks">⏹️ Stop</button>
+            <button class="btn-primary" id="grand-finale">💥 Grand Finale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Karaoke -->
+    <section id="karaoke" class="section">
+      <div class="container">
+        <h2 class="section-title">🎤 Birthday Karaoke</h2>
+        <p>Sing along to the birthday song!</p>
+        <div class="karaoke-wrapper">
+          <div class="karaoke-screen">
+            <div class="karaoke-lyrics" id="karaoke-lyrics">
+              <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
+              <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
+              <div class="lyric-line">🎵 Happy Birthday Dear Aryan 🎵</div>
+              <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
+            </div>
+          </div>
+          <div class="karaoke-controls">
+            <button class="btn-primary" id="start-karaoke">▶️ Start</button>
+            <button class="btn-secondary" id="pause-karaoke">⏸️ Pause</button>
+            <button class="btn-primary" id="restart-karaoke">🔄 Restart</button>
+          </div>
+          <div class="karaoke-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="karaoke-progress"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Photo Booth -->
+    <section id="photo-booth" class="section">
+      <div class="container">
+        <h2 class="section-title">📸 Birthday Photo Booth</h2>
+        <p>Add fun filters and frames to your photos!</p>
+        <div class="photo-booth-wrapper">
+          <div class="photo-preview" id="photo-preview">
+            <div class="photo-placeholder">
+              <span>📷</span>
+              <p>Click "Choose Photo" to get started!</p>
+            </div>
+            <canvas id="photo-canvas" style="display: none;"></canvas>
+          </div>
+          <div class="photo-controls">
+            <input type="file" id="photo-input" accept="image/*" style="display: none;">
+            <button class="btn-primary" id="choose-photo">📁 Choose Photo</button>
+            <div class="filter-buttons">
+              <button class="filter-btn" data-filter="none">Original</button>
+              <button class="filter-btn" data-filter="party">🎉 Party</button>
+              <button class="filter-btn" data-filter="vintage">📜 Vintage</button>
+              <button class="filter-btn" data-filter="rainbow">🌈 Rainbow</button>
+              <button class="filter-btn" data-filter="sparkle">✨ Sparkle</button>
+            </div>
+            <div class="frame-buttons">
+              <button class="frame-btn" data-frame="none">No Frame</button>
+              <button class="frame-btn" data-frame="birthday">🎂 Birthday</button>
+              <button class="frame-btn" data-frame="balloons">🎈 Balloons</button>
+              <button class="frame-btn" data-frame="confetti">🎊 Confetti</button>
+            </div>
+            <button class="btn-secondary" id="download-photo">💾 Download</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voice Wishes Recorder -->
+    <section id="voice-wishes" class="section" style="display: none;">
+      <div class="container">
+        <h2>🎤 Voice Birthday Wishes</h2>
+        <p>Record a personal birthday message for {{FRIEND_NAME}}!</p>
+        <div class="voice-recorder">
+          <div class="recording-status">
+            <div id="voice-visualizer" class="voice-visualizer"></div>
+            <p id="recording-time">00:00</p>
+          </div>
+          <div class="voice-controls">
+            <button id="start-recording-btn" class="btn-primary">🎙️ Start Recording</button>
+            <button id="stop-recording-btn" class="btn-primary" disabled>⏹️ Stop</button>
+            <button id="play-recording-btn" class="btn-secondary" disabled>▶️ Play</button>
+            <button id="download-recording-btn" class="btn-secondary" disabled>💾 Download</button>
+          </div>
+          <div id="recordings-list" class="recordings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Party Magic -->
+    <section id="party-magic" class="section">
+      <div class="container">
+        <h2 class="section-title">✨ Party Magic ✨</h2>
+        <p>Unleash the ultimate birthday celebration!</p>
+        <div class="party-magic-wrapper">
+          <div class="magic-stage" id="magic-stage">
+            <div class="floating-elements" id="floating-elements"></div>
+            
+            <!-- Animated Birthday Images with Glow Effects -->
+            <!-- ADD YOUR IMAGES: Replace image paths below with your own photos! -->
+            <div class="party-images">
+              <!-- Top Left Cluster -->
+              <div class="party-image-item rotating glow-purple" style="top: 8%; left: 8%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Birthday Memory" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Top Right Cluster -->
+              <div class="party-image-item floating glow-pink" style="top: 12%; right: 8%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Celebration" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Middle Left -->
+              <div class="party-image-item bouncing glow-blue" style="top: 40%; left: 5%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Fun Times" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Middle Right -->
+              <div class="party-image-item pulsing glow-gold" style="top: 45%; right: 5%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Joy" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Bottom Left -->
+              <div class="party-image-item rotating glow-green" style="bottom: 12%; left: 12%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Memories" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Bottom Right -->
+              <div class="party-image-item floating glow-purple" style="bottom: 8%; right: 12%;">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Love" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Center Top -->
+              <div class="party-image-item bouncing glow-pink" style="top: 5%; left: 50%; transform: translateX(-50%);">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Celebration" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+              
+              <!-- Center Bottom -->
+              <div class="party-image-item pulsing glow-gold" style="bottom: 5%; left: 50%; transform: translateX(-50%);">
+                <div class="image-glow"></div>
+                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Party Time" class="magic-img">
+                <div class="sparkle-effect"></div>
+              </div>
+            </div>
+            
+            <div class="party-center">
+              <div class="magic-circle">
+                <div class="sparkle-ring"></div>
+                <button class="magic-button" id="magic-button">
+                  <span class="magic-text">ACTIVATE MAGIC</span>
+                  <span class="magic-icon">🎩✨</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="party-controls">
+            <h3>🎵 Birthday Songs</h3>
+            <div class="music-player">
+              <div class="music-album">
+                <div class="album-art">
+                  <img src="images/memory5.svg" alt="Album" class="album-image spinning">
+                  <div class="album-overlay">�</div>
+                </div>
+                <div class="music-info">
+                  <div class="song-title" id="current-song-title">Happy Birthday Song</div>
+                  <div class="song-artist">Birthday Celebration Mix</div>
+                </div>
+              </div>
+              
+              <div class="song-selector">
+                <button class="song-btn active" data-song="classic">🎵 Classic</button>
+                <button class="song-btn" data-song="upbeat">🎸 Upbeat</button>
+                <button class="song-btn" data-song="slow">🎹 Slow & Sweet</button>
+              </div>
+              
+              <div class="music-controls">
+                <button class="music-btn" id="play-music">▶️ Play</button>
+                <button class="music-btn" id="pause-music">⏸️ Pause</button>
+                <button class="music-btn" id="stop-music">⏹️ Stop</button>
+              </div>
+              <div class="volume-control">
+                <span>🔊</span>
+                <input type="range" id="volume-slider" min="0" max="100" value="70">
+              </div>
+              <div class="music-visualizer" id="music-visualizer">
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+              </div>
+            </div>
+
+            <h3>🎨 Magic Effects</h3>
+            <div class="effects-buttons">
+              <button class="effect-btn" data-effect="balloons">🎈 Balloon Rain</button>
+              <button class="effect-btn" data-effect="confetti">🎊 Confetti Blast</button>
+              <button class="effect-btn" data-effect="stars">⭐ Starfall</button>
+              <button class="effect-btn" data-effect="hearts">💖 Heart Shower</button>
+              <button class="effect-btn" data-effect="fireworks">🎆 Mega Fireworks</button>
+              <button class="effect-btn" data-effect="disco">🪩 Disco Mode</button>
+            </div>
+
+            <h3>🎭 Surprise Mode</h3>
+            <button class="surprise-btn" id="ultimate-surprise">
+              🎁 ULTIMATE BIRTHDAY SURPRISE 🎁
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wish Wall -->
+    <section id="wish-wall" class="section" style="display: none;">
+      <div class="container">
+        <h2>💬 Interactive Wish Wall</h2>
+        <p>Write your wish and watch it appear on the wall!</p>
+        <div class="wish-wall-container">
+          <div class="wish-input-area">
+            <input type="text" id="wall-wish-input" placeholder="Type your birthday wish..." maxlength="100" />
+            <button id="post-wish-btn" class="btn-primary">📝 Post Wish</button>
+          </div>
+          <div id="wall-canvas" class="wall-canvas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personality Quiz -->
+    <section id="personality-quiz" class="section" style="display: none;">
+      <div class="container">
+        <h2>🎭 Birthday Personality Quiz</h2>
+        <p>Discover your birthday personality type!</p>
+        <div class="quiz-container">
+          <div id="quiz-questions" class="quiz-questions"></div>
+          <div id="quiz-result" class="quiz-result" style="display: none;">
+            <h3 id="quiz-result-title">Your Birthday Personality</h3>
+            <div id="quiz-result-icon" class="quiz-result-icon"></div>
+            <p id="quiz-result-text"></p>
+            <button id="quiz-restart-btn" class="btn-primary">🔄 Take Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fortune Cookie -->
+    <section id="fortune-cookie" class="section" style="display: none;">
+      <div class="container">
+        <h2>🥠 Birthday Fortune Cookie</h2>
+        <p>Crack open your fortune for the year ahead!</p>
+        <div class="fortune-container">
+          <div id="fortune-cookie-img" class="fortune-cookie-img">
+            <div class="cookie-whole">🥠</div>
+            <div class="cookie-broken" style="display: none;">
+              <span class="cookie-half">🥠</span>
+              <span class="cookie-half">🥠</span>
+            </div>
+          </div>
+          <button id="crack-cookie-btn" class="btn-primary">✨ Crack Cookie</button>
+          <div id="fortune-message" class="fortune-message" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time Capsule -->
+    <section id="time-capsule" class="section" style="display: none;">
+      <div class="container">
+        <h2>⏳ Birthday Time Capsule</h2>
+        <p>Create a message to yourself for next year!</p>
+        <div class="capsule-container">
+          <div class="capsule-form">
+            <textarea id="capsule-message" placeholder="Write a message to your future self..." rows="6"></textarea>
+            <div class="capsule-options">
+              <label>
+                <input type="checkbox" id="capsule-goals" />
+                Include current goals
+              </label>
+              <label>
+                <input type="checkbox" id="capsule-mood" />
+                Include mood snapshot
+              </label>
+            </div>
+            <button id="seal-capsule-btn" class="btn-primary">🔒 Seal Capsule</button>
+          </div>
+          <div id="capsule-sealed" class="capsule-sealed" style="display: none;">
+            <div class="capsule-icon">📦✨</div>
+            <p>Your time capsule is sealed! Open it next year on your birthday.</p>
+            <button id="download-capsule-btn" class="btn-secondary">💾 Download Capsule</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Balloon Pop AR -->
+    <section id="balloon-pop" class="section" style="display: none;">
+      <div class="container">
+        <h2>🎈 Balloon Pop Challenge</h2>
+        <p>Pop as many balloons as you can in 30 seconds!</p>
+        <div class="balloon-game-container">
+          <div class="game-stats">
+            <div class="stat-item">
+              <span class="stat-label">Score:</span>
+              <span id="balloon-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Time:</span>
+              <span id="balloon-timer" class="stat-value">30</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">High Score:</span>
+              <span id="balloon-highscore" class="stat-value">0</span>
+            </div>
+          </div>
+          <div id="balloon-canvas" class="balloon-canvas"></div>
+          <button id="start-balloon-game-btn" class="btn-primary">🎮 Start Game</button>
+          <div id="balloon-game-over" class="game-over-message" style="display: none;">
+            <h3>🎉 Game Over!</h3>
+            <p id="final-balloon-score"></p>
+            <button id="restart-balloon-game-btn" class="btn-primary">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Fireworks Show -->
+    <section id="virtual-fireworks" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎆 Virtual Fireworks Show</h2>
+        <div class="fireworks-stage" id="fireworks-stage">
+          <canvas id="fireworks-canvas"></canvas>
+          <div class="fireworks-controls">
+            <button id="launch-single-firework" class="btn-primary">🎆 Launch One</button>
+            <button id="launch-fireworks-show" class="btn-primary">🎇 Full Show</button>
+            <button id="stop-fireworks" class="btn-secondary">⏹️ Stop</button>
+            <div class="firework-colors">
+              <button class="color-btn" data-color="#ff0000" style="background: #ff0000;">🔴</button>
+              <button class="color-btn" data-color="#00ff00" style="background: #00ff00;">🟢</button>
+              <button class="color-btn" data-color="#0000ff" style="background: #0000ff;">🔵</button>
+              <button class="color-btn" data-color="#ffff00" style="background: #ffff00;">🟡</button>
+              <button class="color-btn" data-color="#ff00ff" style="background: #ff00ff;">🟣</button>
+              <button class="color-btn" data-color="#00ffff" style="background: #00ffff;">🔵</button>
+              <button class="color-btn active" data-color="random">🌈 Random</button>
+            </div>
+          </div>
+          <div class="fireworks-message" id="fireworks-message">Click Launch to start the show! 🎆</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Story Book -->
+    <section id="story-book" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">📖 Birthday Story Book</h2>
+        <div class="story-book-container">
+          <div class="book">
+            <div class="book-page left-page" id="left-page">
+              <div class="page-content" id="left-content"></div>
+            </div>
+            <div class="book-page right-page" id="right-page">
+              <div class="page-content" id="right-content"></div>
+            </div>
+          </div>
+          <div class="book-controls">
+            <button id="prev-page-btn" class="btn-secondary" disabled>⬅️ Previous</button>
+            <span id="page-number" class="page-indicator">Page 1 of 10</span>
+            <button id="next-page-btn" class="btn-primary">Next ➡️</button>
+          </div>
+          <div class="story-progress">
+            <div class="progress-bar" id="story-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Composer -->
+    <section id="music-composer" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎹 Birthday Music Composer</h2>
+        <div class="composer-container">
+          <div class="piano-keyboard" id="piano-keyboard">
+            <!-- Piano keys will be generated by JavaScript -->
+          </div>
+          <div class="composer-controls">
+            <button id="record-music-btn" class="btn-primary">⏺️ Record</button>
+            <button id="stop-recording-music-btn" class="btn-secondary" disabled>⏹️ Stop</button>
+            <button id="play-recording-music-btn" class="btn-primary" disabled>▶️ Play</button>
+            <button id="clear-recording-music-btn" class="btn-secondary" disabled>🗑️ Clear</button>
+          </div>
+          <div class="recording-display">
+            <div class="recording-indicator" id="recording-indicator">● Recording...</div>
+            <div class="notes-display" id="notes-display">Your melody will appear here... 🎵</div>
+          </div>
+          <div class="preset-melodies">
+            <h3>🎼 Preset Melodies:</h3>
+            <button class="melody-btn" data-melody="happy">🎂 Happy Birthday</button>
+            <button class="melody-btn" data-melody="twinkle">⭐ Twinkle Star</button>
+            <button class="melody-btn" data-melody="jingle">🔔 Jingle Bells</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magic 8-Ball -->
+    <section id="magic-8ball" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🔮 Magic Birthday 8-Ball</h2>
+        <div class="eight-ball-container">
+          <div class="eight-ball" id="eight-ball">
+            <div class="ball-window">
+              <div class="ball-answer" id="ball-answer">8</div>
+            </div>
+          </div>
+          <div class="ball-instructions">
+            <p>💭 Ask a birthday question, then shake the ball!</p>
+            <input type="text" id="ball-question" placeholder="Will this year be amazing?" class="ball-input">
+            <button id="shake-ball-btn" class="btn-primary">🔮 Shake the Ball</button>
+          </div>
+          <div class="ball-history" id="ball-history">
+            <h3>🗨️ Previous Answers:</h3>
+            <div id="ball-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mood Meter -->
+    <section id="mood-meter" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">😊 Birthday Mood Meter</h2>
+        <div class="mood-meter-container">
+          <div class="mood-selector">
+            <h3>How are you feeling today?</h3>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="ecstatic" data-emoji="🤩">🤩<br>Ecstatic</button>
+              <button class="mood-btn" data-mood="happy" data-emoji="😄">😄<br>Happy</button>
+              <button class="mood-btn" data-mood="good" data-emoji="😊">😊<br>Good</button>
+              <button class="mood-btn" data-mood="okay" data-emoji="😐">😐<br>Okay</button>
+              <button class="mood-btn" data-mood="sad" data-emoji="😢">😢<br>Sad</button>
+            </div>
+          </div>
+          <div class="mood-result" id="mood-result" style="display: none;">
+            <div class="mood-emoji" id="mood-emoji">😊</div>
+            <h3 id="mood-title">You're feeling Good!</h3>
+            <p id="mood-message"></p>
+            <div class="mood-suggestions" id="mood-suggestions"></div>
+            <button id="change-mood-btn" class="btn-secondary">🔄 Change Mood</button>
+          </div>
+          <div class="mood-tracker">
+            <h3>📊 Mood History</h3>
+            <canvas id="mood-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Word Cloud Generator -->
+    <section id="word-cloud" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">☁️ Birthday Wish Word Cloud</h2>
+        <div class="word-cloud-container">
+          <div class="word-input-area">
+            <textarea id="word-cloud-input" placeholder="Enter your birthday wishes, dreams, and positive words... (separate with spaces or commas)" rows="4"></textarea>
+            <button id="generate-cloud-btn" class="btn-primary">✨ Generate Cloud</button>
+            <button id="randomize-cloud-btn" class="btn-secondary">🎲 Randomize</button>
+          </div>
+          <div class="word-cloud-canvas" id="word-cloud-canvas">
+            <!-- Word cloud will be generated here -->
+          </div>
+          <div class="word-presets">
+            <h3>💡 Quick Presets:</h3>
+            <button class="preset-btn" data-preset="birthday">🎂 Birthday Theme</button>
+            <button class="preset-btn" data-preset="dreams">🌟 Dreams & Goals</button>
+            <button class="preset-btn" data-preset="positivity">✨ Positivity</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Compliment Generator -->
+    <section id="ai-compliment" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🤖 AI Compliment Generator</h2>
+        <div class="ai-compliment-container">
+          <div class="compliment-display">
+            <div class="compliment-text" id="compliment-text">
+              Click the button below to receive a personalized AI-generated compliment! 💝
+            </div>
+          </div>
+          <button id="generate-compliment-btn" class="btn-primary">✨ Generate Compliment</button>
+          <div class="compliment-categories">
+            <h3>Choose Category:</h3>
+            <button class="category-btn active" data-category="all">🎯 All</button>
+            <button class="category-btn" data-category="personality">😊 Personality</button>
+            <button class="category-btn" data-category="talents">🎨 Talents</button>
+            <button class="category-btn" data-category="friendship">💖 Friendship</button>
+            <button class="category-btn" data-category="humor">😄 Humor</button>
+          </div>
+          <div class="compliment-history">
+            <h3>💬 Recent Compliments:</h3>
+            <div id="compliment-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Bingo -->
+    <section id="birthday-bingo" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎯 Birthday Bingo</h2>
+        <div class="bingo-container">
+          <div class="bingo-board" id="bingo-board">
+            <!-- 5x5 bingo grid will be generated here -->
+          </div>
+          <div class="bingo-controls">
+            <button id="new-bingo-game-btn" class="btn-primary">🔄 New Game</button>
+            <button id="auto-mark-btn" class="btn-secondary">🎲 Auto Mark</button>
+          </div>
+          <div class="bingo-status">
+            <div class="bingo-stat">
+              <span>Marked:</span>
+              <span id="marked-count">0</span>
+            </div>
+            <div class="bingo-stat">
+              <span>Lines:</span>
+              <span id="lines-count">0</span>
+            </div>
+          </div>
+          <div id="bingo-winner" class="bingo-winner" style="display: none;">
+            <h3>🎉 BINGO! 🎉</h3>
+            <p>You've completed a line! Keep playing for more!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scratch Card -->
+    <section id="scratch-card" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">💳 Birthday Scratch Card</h2>
+        <div class="scratch-card-container">
+          <div class="scratch-instructions">
+            <p>🖱️ Click and drag to scratch off the silver coating and reveal your surprise!</p>
+          </div>
+          <div class="scratch-card-wrapper">
+            <canvas id="scratch-canvas" width="400" height="300"></canvas>
+            <div class="scratch-prize" id="scratch-prize">
+              <div class="prize-content">
+                <div class="prize-emoji" id="prize-emoji">🎁</div>
+                <div class="prize-text" id="prize-text">Amazing Gift!</div>
+                <div class="prize-message" id="prize-message">You've won something special!</div>
+              </div>
+            </div>
+          </div>
+          <div class="scratch-stats">
+            <div class="scratch-stat">
+              <span>Scratched:</span>
+              <span id="scratch-percentage">0%</span>
+            </div>
+          </div>
+          <button id="new-scratch-card-btn" class="btn-primary">🔄 New Card</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Lane Timeline -->
+    <section id="memory-lane" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🛤️ Memory Lane</h2>
+        <div class="memory-lane-container">
+          <div class="memory-timeline" id="memory-timeline">
+            <!-- Interactive timeline will be generated here -->
+          </div>
+          <div class="memory-controls">
+            <button id="add-memory-btn" class="btn-primary">➕ Add Memory</button>
+            <button id="play-memories-btn" class="btn-secondary">▶️ Auto Play</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Wishes Tree -->
+    <section id="birthday-wishes-tree" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🌳 Birthday Wishes Tree</h2>
+        <div class="wishes-tree-container">
+          <svg id="wishes-tree" viewBox="0 0 800 600">
+            <!-- Tree trunk -->
+            <rect x="375" y="350" width="50" height="200" fill="#8B4513" rx="5"/>
+            <!-- Tree crown -->
+            <circle cx="400" cy="300" r="150" fill="#228B22" opacity="0.9"/>
+            <circle cx="350" cy="250" r="100" fill="#32CD32" opacity="0.8"/>
+            <circle cx="450" cy="250" r="100" fill="#32CD32" opacity="0.8"/>
+            <!-- Wishes will be added as ornaments -->
+          </svg>
+          <div class="tree-controls">
+            <input type="text" id="wish-input" placeholder="Make a birthday wish..." maxlength="50">
+            <button id="add-wish-btn" class="btn-primary">🌟 Add Wish</button>
+          </div>
+          <div class="wishes-count">
+            <span>Total Wishes:</span>
+            <span id="wishes-count">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Confetti Cannon -->
+    <section id="confetti-cannon" class="section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">🎊 Interactive Confetti Cannon</h2>
+        <div class="cannon-container">
+          <canvas id="cannon-canvas"></canvas>
+          <div class="cannon-controls">
+            <div class="cannon-gun" id="cannon-gun">
+              <div class="cannon-barrel"></div>
+              <div class="cannon-base"></div>
+            </div>
+            <div class="cannon-buttons">
+              <button id="fire-cannon-btn" class="btn-primary">🔥 FIRE!</button>
+              <button id="rapid-fire-btn" class="btn-secondary">⚡ Rapid Fire</button>
+              <button id="mega-blast-btn" class="btn-primary">💥 MEGA BLAST</button>
+            </div>
+            <div class="cannon-stats">
+              <div class="stat-item">
+                <span>Shots Fired:</span>
+                <span id="shots-count">0</span>
+              </div>
+              <div class="stat-item">
+                <span>Power:</span>
+                <input type="range" id="cannon-power" min="1" max="10" value="5">
+                <span id="power-value">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3D Cake Animator Section -->
+  <section id="3d-cake-animator" class="advanced-feature-section">
+    <div class="container">
+      <h2>🎂 3D Birthday Cake</h2>
+      <p>Interact with your virtual birthday cake!</p>
+      <canvas id="cake-3d-canvas" width="400" height="400"></canvas>
+      <div class="cake-controls">
+        <button id="rotate-cake">🔄 Rotate Cake</button>
+        <button id="light-candles">🔥 Light Candles</button>
+        <button id="blow-candles">💨 Blow Candles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fortune Wheel Section -->
+  <section id="fortune-wheel" class="advanced-feature-section">
+    <div class="container">
+      <h2>🎡 Wheel of Fortune</h2>
+      <p>Spin the wheel for a special birthday surprise!</p>
+      <canvas id="wheel-canvas" width="400" height="400"></canvas>
+      <button id="spin-wheel">🎯 SPIN THE WHEEL</button>
+      <div id="wheel-result"></div>
+    </div>
+  </section>
+
+  <!-- Floating Messages Section -->
+  <section class="advanced-feature-section">
+    <div class="container">
+      <h2>💌 Send a Floating Message</h2>
+      <p>Write a birthday wish and watch it float to the stars!</p>
+      <div class="message-input-group">
+        <input type="text" id="floating-message-input" placeholder="Type your birthday wish..." maxlength="100">
+        <button id="send-floating-message">🚀 Send to Sky</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown Party Section -->
+  <section id="countdown-party" class="advanced-feature-section">
+    <div class="container">
+      <h2>⏰ Birthday Countdown</h2>
+      <p>Start an epic 10-second party countdown!</p>
+      <canvas id="countdown-canvas" height="300"></canvas>
+      <button id="start-countdown-party">🎊 START COUNTDOWN</button>
+    </div>
+  </section>
+
+  <!-- Wish Constellation Section -->
+  <section id="wish-constellation" class="advanced-feature-section">
+    <div class="container">
+      <h2>⭐ Wish Constellation</h2>
+      <p>Add your birthday wishes as stars in the sky!</p>
+      <canvas id="constellation-canvas" height="500"></canvas>
+      <div class="wish-input-group">
+        <input type="text" id="wish-input" placeholder="Make a wish..." maxlength="50">
+        <button id="add-wish-star">✨ Add Star</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ADVANCED MODERN ANIMATIONS ==================== -->
+
+  <!-- Particle Wave Animation -->
+  <section class="animation-section">
+    <div class="container">
+      <h2 class="shimmer-text">🌊 Particle Wave</h2>
+      <p>Watch mesmerizing particles flow in beautiful wave patterns with glowing connections</p>
+      <div class="canvas-glow">
+        <canvas id="particle-wave-canvas" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Morphing Shapes Animation -->
+  <section class="animation-section">
+    <div class="container">
+      <h2 class="shimmer-text">🔮 Morphing Shapes</h2>
+      <p>Geometric shapes smoothly transform between triangles, squares, pentagons, and more!</p>
+      <div class="canvas-glow">
+        <canvas id="morphing-shapes-canvas" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text Explosion Effect -->
+  <section class="animation-section">
+    <div class="container">
+      <h2 class="shimmer-text">💥 Text Explosion</h2>
+      <p>Click the button to explode birthday text into colorful, spinning particles!</p>
+      <div class="canvas-glow">
+        <canvas id="text-explosion-canvas" height="300"></canvas>
+      </div>
+      <button id="explode-text-btn">💣 EXPLODE!</button>
+    </div>
+  </section>
+
+  <!-- Liquid Bubbles Animation -->
+  <section class="animation-section">
+    <div class="container">
+      <h2 class="shimmer-text">🫧 Liquid Bubbles</h2>
+      <p>Enjoy the calming effect of realistic bubbles floating gracefully upward</p>
+      <div class="canvas-glow">
+        <canvas id="liquid-bubbles-canvas" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glowing Path Tracer -->
+  <section class="animation-section">
+    <div class="container">
+      <h2 class="shimmer-text">✨ Glowing Path Tracer</h2>
+      <p>Move your mouse or touch the canvas to create beautiful rainbow trails!</p>
+      <div class="canvas-glow">
+        <canvas id="path-tracer-canvas" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <small id="footer-text">Made with ❤️ by [YOUR_NAME] for [FRIEND_NAME] • <span id="year">2025</span></small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Confetti Library (Required for effects) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>

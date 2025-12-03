@@ -1,0 +1,371 @@
+// Birthday Website Script
+// - Handles dynamic text replaceme      endText.textContent = `🎊 It's YOUR day, ${FRIEND_NAME}! Time to CELEBRATE! 🎉✨`;
+      return;
+    }, countdown to 14 December,
+//   smooth scroll, confetti, form submission message, and dynamic year.
+
+// ====== Editable Variables ======
+// Replace these values to personalize the site.
+const FRIEND_NAME = 'Sarah';
+const YOUR_NAME = 'Alex';
+
+// ====== Countdown to a fixed date: 14 Dec 2025 ======
+function getNextBirthdayDate() {
+  // Fixed target: December 14, 2025 at 00:00:00 local time
+  return new Date(2025, 11, 14, 0, 0, 0);
+}
+
+function fillDynamicText() {
+  const title = document.getElementById('hero-title');
+  const subtitle = document.getElementById('hero-subtitle');
+  const msg = document.getElementById('hero-message');
+  const countdownNote = document.getElementById('countdown-note');
+  const specialMsg = document.getElementById('special-message');
+  const footerText = document.getElementById('footer-text');
+
+  if (title) title.textContent = `✨ Happy Birthday, ${FRIEND_NAME}! 🎂`;
+  if (subtitle) subtitle.textContent = `Get ready for an AMAZING 14th December 2025! 🎊`;
+  if (msg) msg.textContent = `From ${YOUR_NAME} with endless love — May your day sparkle with joy, overflow with laughter, and create memories you'll treasure forever! 💖`;
+  if (countdownNote) countdownNote.textContent = `The countdown to your spectacular day is ON, ${FRIEND_NAME}! ⏰✨`;
+  if (specialMsg) specialMsg.textContent = `Dear ${FRIEND_NAME}, ✨ You're not just a friend, you're a blessing wrapped in sunshine! Your smile lights up the world and your kindness makes it a better place. This year is going to be EXTRAORDINARY because you're in it. Here's to chasing dreams, making magic, and creating unforgettable moments together! Forever grateful for you! 🌟💕 — ${YOUR_NAME}`;
+  if (footerText) footerText.innerHTML = `Crafted with 💜 and endless sparkles by ${YOUR_NAME} for the incredible ${FRIEND_NAME} • <span id="year"></span>`;
+}
+
+// ====== Helper: Smooth Scroll for navbar ======
+document.querySelectorAll('.nav-links a').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+function startCountdown() {
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+
+  const endText = document.getElementById('countdown-note');
+  const target = getNextBirthdayDate();
+
+  const interval = setInterval(() => {
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      clearInterval(interval);
+      daysEl.textContent = '0';
+      hoursEl.textContent = '0';
+      minutesEl.textContent = '0';
+      secondsEl.textContent = '0';
+      endText.textContent = `It’s your day, ${FRIEND_NAME}! 🎉`;
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = String(d);
+    hoursEl.textContent = String(h).padStart(2, '0');
+    minutesEl.textContent = String(m).padStart(2, '0');
+    secondsEl.textContent = String(s).padStart(2, '0');
+  }, 1000);
+}
+
+// ====== Confetti (minimal inline logic) ======
+// Simple confetti using canvas; lightweight, no external libraries.
+function launchConfetti() {
+  // Create canvas overlay
+  let canvas = document.getElementById('confetti-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'confetti-canvas';
+    canvas.style.position = 'fixed';
+    canvas.style.left = '0';
+    canvas.style.top = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '9999';
+    document.body.appendChild(canvas);
+  }
+
+  const ctx = canvas.getContext('2d');
+  const W = (canvas.width = window.innerWidth);
+  const H = (canvas.height = window.innerHeight);
+
+  const colors = ['#f093fb', '#667eea', '#ffd93d', '#6bcb77', '#f15bb5', '#4facfe'];
+  const pieces = Array.from({ length: 220 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * -H,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 14,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    speed: 2 + Math.random() * 3,
+    rotate: Math.random() * 360,
+    rotationSpeed: (Math.random() - 0.5) * 8,
+  }));
+
+  let start = null;
+  const duration = 3500; // ms
+
+  function draw(ts) {
+    if (!start) start = ts;
+    const elapsed = ts - start;
+
+    ctx.clearRect(0, 0, W, H);
+    pieces.forEach((p) => {
+      p.y += p.speed;
+      p.rotate += p.rotationSpeed;
+      if (p.y > H) p.y = -20;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotate * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+
+    if (elapsed < duration) {
+      requestAnimationFrame(draw);
+    } else {
+      // Cleanup
+      if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+// ====== Form Handling ======
+function initForm() {
+  const form = document.getElementById('wish-form');
+  const thanks = document.getElementById('wish-thanks');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('wish-name').value.trim();
+    const wish = document.getElementById('wish-text').value.trim();
+    if (thanks) {
+      thanks.hidden = false;
+      thanks.textContent = `Thank you for your wishes${name ? ', ' + name : ''}!`;
+    }
+    form.reset();
+  });
+}
+
+// ====== Dynamic Year ======
+function setYear() {
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+}
+
+// ====== Init ======
+window.addEventListener('DOMContentLoaded', () => {
+  fillDynamicText();
+  startCountdown();
+  initForm();
+  setYear();
+
+  // Utility: create or get a canvas by id
+  function ensureCanvas(id, zIndex = '9998') {
+    let c = document.getElementById(id);
+    if (!c) {
+      c = document.createElement('canvas');
+      c.id = id;
+      c.style.position = 'fixed';
+      c.style.inset = '0';
+      c.style.width = '100vw';
+      c.style.height = '100vh';
+      c.style.pointerEvents = 'none';
+      c.style.zIndex = zIndex;
+      document.body.appendChild(c);
+    }
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    return c;
+  }
+
+  // Feature: gentle chime (web audio)
+  let audioCtx;
+  let chimePlaying = false;
+  function playChimes() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const notes = [261.63, 329.63, 392.00, 523.25];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.2, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + i * 0.15);
+      osc.stop(now + i * 0.7);
+    });
+  }
+
+  // Feature: snowfall toggle
+  let snowActive = false;
+  let snowRAF = null;
+  function toggleSnow() {
+    snowActive = !snowActive;
+    const canvas = ensureCanvas('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    const flakes = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1 + Math.random() * 2.2,
+      s: 0.5 + Math.random() * 1.5,
+    }));
+  
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flakes.forEach((f) => {
+        f.y += f.s;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > canvas.height) { f.y = -10; f.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.fill();
+      });
+      if (snowActive) snowRAF = requestAnimationFrame(draw);
+    }
+  
+    if (snowActive) {
+      draw();
+    } else {
+      if (snowRAF) cancelAnimationFrame(snowRAF);
+      const c = document.getElementById('snow-canvas');
+      if (c && c.parentNode) c.parentNode.removeChild(c);
+    }
+  }
+  
+  // Feature: theme switching
+  function applyTheme(value) {
+    document.body.classList.remove('theme-classic', 'theme-ocean', 'theme-sunset');
+    document.body.classList.add(`theme-${value}`);
+  }
+  
+  // Feature: Add to calendar (ICS download)
+  function addToCalendar() {
+    const dtStart = new Date(2025, 11, 14, 0, 0, 0);
+    const dtEnd = new Date(2025, 11, 14, 23, 59, 59);
+    function toICSDate(d) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const YYYY = d.getFullYear();
+      const MM = pad(d.getMonth() + 1);
+      const DD = pad(d.getDate());
+      const hh = pad(d.getHours());
+      const mm = pad(d.getMinutes());
+      const ss = pad(d.getSeconds());
+      return `${YYYY}${MM}${DD}T${hh}${mm}${ss}`;
+    }
+    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Birthday Site//EN\nBEGIN:VEVENT\nUID:${Date.now()}@birthday\nDTSTAMP:${toICSDate(new Date())}Z\nDTSTART:${toICSDate(dtStart)}\nDTEND:${toICSDate(dtEnd)}\nSUMMARY:Birthday Celebration\nDESCRIPTION:Let's celebrate!\nEND:VEVENT\nEND:VCALENDAR`;
+    const blob = new Blob([ics], { type: 'text/calendar' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'birthday.ics';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  
+  // Feature: Share (Web Share API fallback)
+  function sharePage() {
+    const data = { title: 'Birthday!', text: 'Join me in celebrating on 14 Dec 2025 🎉', url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(`${data.title}\n${data.text}\n${data.url}`);
+      alert('Link copied to clipboard!');
+    }
+  }
+  
+  // Lightbox for memories grid
+  function initLightbox() {
+    const lb = document.getElementById('lightbox');
+    const lbPhoto = lb?.querySelector('.lightbox-photo');
+    const lbCaption = lb?.querySelector('.lightbox-caption');
+    const lbClose = lb?.querySelector('.lightbox-close');
+    const cards = document.querySelectorAll('.memories .card');
+  
+    cards.forEach((card) => {
+      const photoDiv = card.querySelector('.photo');
+      const caption = card.querySelector('.caption')?.textContent || '';
+      card.style.cursor = 'zoom-in';
+      card.addEventListener('click', () => {
+        if (!lb || !lbPhoto || !lbCaption) return;
+        lbPhoto.style.backgroundImage = photoDiv.style.backgroundImage;
+        lbCaption.textContent = caption;
+        lb.hidden = false;
+      });
+    });
+  
+    lbClose?.addEventListener('click', () => { lb.hidden = true; });
+    lb?.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
+  }
+  
+  // Wire up controls
+  function initControls() {
+    const btnMusic = document.getElementById('btn-music');
+    const btnSnow = document.getElementById('btn-snow');
+    const themeSelect = document.getElementById('theme-select');
+    const btnCalendar = document.getElementById('btn-calendar');
+    const btnShare = document.getElementById('btn-share');
+  
+    btnMusic?.addEventListener('click', () => {
+      playChimes();
+      // toggle aria-pressed for accessibility
+      const pressed = btnMusic.getAttribute('aria-pressed') === 'true';
+      btnMusic.setAttribute('aria-pressed', String(!pressed));
+    });
+  
+    btnSnow?.addEventListener('click', () => {
+      toggleSnow();
+      const pressed = btnSnow.getAttribute('aria-pressed') === 'true';
+      btnSnow.setAttribute('aria-pressed', String(!pressed));
+    });
+  
+    themeSelect?.addEventListener('change', (e) => applyTheme(e.target.value));
+    btnCalendar?.addEventListener('click', addToCalendar);
+    btnShare?.addEventListener('click', sharePage);
+  }
+  
+  // Celebrate button
+  const celebrateBtn = document.getElementById('celebrate-btn');
+  if (celebrateBtn) {
+    celebrateBtn.addEventListener('click', launchConfetti);
+  }
+
+  // Reveal on scroll
+  function initScrollReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  }
+
+  // Initialize new features
+  initControls();
+  initLightbox();
+  initScrollReveal();
+});
