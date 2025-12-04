@@ -1,4 +1,4 @@
-# 🎉 Aryan's Birthday Celebration Website
+# 🎉 Preeti's Birthday Celebration Website
 
 A modern, interactive birthday website featuring 49+ unique experiences, games, and surprises!
 
@@ -7,7 +7,9 @@ A modern, interactive birthday website featuring 49+ unique experiences, games, 
 - **Modern Design**: Glassmorphism effects, smooth animations, and vibrant gradients
 - **Interactive Elements**: Games, quizzes, photo booth, and more
 - **Floating Images**: Animated images around the hero section
-- **Countdown Timer**: Real-time countdown to December 3rd, 2025
+- **Countdown Timer**: Real-time countdown to December 14th, 2025
+- **Aurora Mode**: Ambient glow mode that paints the background with aurora ribbons
+- **Photo Spotlight**: Curated memories with interactive controls and custom captions
 - **Multiple Themes**: Choose from 5 beautiful color themes
 - **Responsive Design**: Works perfectly on all devices
 
@@ -55,10 +57,10 @@ git push -u origin main
 
 ## 📝 License
 
-Made with ❤️ for Aryan's special day!
+Made with ❤️ for Preeti's special day!
 
 ---
 
-**Birthday Boy**: Aryan  
-**Date**: December 3rd, 2025  
+**Birthday Girl**: Preeti  
+**Date**: December 14th, 2025  
 **From**: Arjun

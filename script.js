@@ -2,13 +2,40 @@
 // Handles dynamic content, countdown, animations, and interactive features
 
 // ====== Personalization Variables ======
-const FRIEND_NAME = 'Aryan';
+const FRIEND_NAME = 'Preeti';
 const YOUR_NAME = 'Arjun';
 const CELEBRATION_THEME = 'Epic Birthday Extravaganza'; // Customize this!
 
+const photoSpotlightMemories = [
+  {
+    src: 'image/p1.jpeg',
+    title: 'Golden Hour Giggles',
+    description: 'Preeti hyping up the squad moments before the surprise began.',
+    mood: 'Sunlit Glow'
+  },
+  {
+    src: 'image/p2.jpeg',
+    title: 'Street Chic',
+    description: 'City lights, bold fits, and that unstoppable confidence.',
+    mood: 'City Nights'
+  },
+  {
+    src: 'image/p3.jpeg',
+    title: 'Dance Floor Royalty',
+    description: 'Caught mid-twirl while convincing everyone to join the dance battle.',
+    mood: 'Neon Pulse'
+  },
+  {
+    src: 'image/p4.jpeg',
+    title: 'Calm & Cozy',
+    description: 'Soft smiles, hot cocoa, and the calm before the party takes off.',
+    mood: 'Dreamy Pastels'
+  }
+];
+
 // ====== Get Birthday Date ======
 function getNextBirthdayDate() {
-  return new Date(2025, 11, 3, 0, 0, 0);
+  return new Date(2025, 11, 14, 0, 0, 0);
 }
 
 // ====== Fill Dynamic Text ======
@@ -21,7 +48,7 @@ function fillDynamicText() {
   const footerText = document.getElementById('footer-text');
 
   if (title) title.textContent = `🎉 ${FRIEND_NAME}'s ${CELEBRATION_THEME}! 🎂`;
-  if (subtitle) subtitle.textContent = `December 3rd, 2025 - A day worth celebrating!`;
+  if (subtitle) subtitle.textContent = `December 14th, 2025 - A day worth celebrating!`;
   if (msg) msg.textContent = `From ${YOUR_NAME} — This isn't just another birthday website. It's an interactive experience designed to celebrate YOU! Explore 43+ unique features, play games, discover surprises, and enjoy every moment. Let's make this birthday unforgettable! 🎊`;
   if (countdownNote) countdownNote.textContent = `Your special day is coming up, ${FRIEND_NAME}! The countdown is on! ⏰`;
   if (specialMsg) specialMsg.textContent = `Hey ${FRIEND_NAME}! 🎉 Another year, another adventure! You bring energy, laughter, and awesomeness everywhere you go. This year is YOUR year to shine even brighter. Keep being the incredible person you are, chase those dreams, and know that you've got friends who've got your back. Here's to new experiences, epic memories, and all the good things coming your way! Cheers to you! 🎂✨ — ${YOUR_NAME}`;
@@ -308,6 +335,69 @@ function initCakeCandles() {
   });
 }
 
+function initPhotoSpotlight() {
+  const imageEl = document.getElementById('spotlight-image');
+  const titleEl = document.getElementById('spotlight-title');
+  const descEl = document.getElementById('spotlight-description');
+  const moodEl = document.getElementById('spotlight-mood');
+  const frameEl = document.querySelector('.spotlight-frame');
+  const nextBtn = document.getElementById('spotlight-next');
+  const randomBtn = document.getElementById('spotlight-random');
+  if (!imageEl || !titleEl || !descEl || !moodEl) return;
+
+  let currentIndex = 0;
+
+  const render = () => {
+    const memory = photoSpotlightMemories[currentIndex];
+    imageEl.src = memory.src;
+    imageEl.alt = memory.title;
+    titleEl.textContent = memory.title;
+    descEl.textContent = memory.description;
+    moodEl.textContent = memory.mood;
+
+    frameEl?.classList.remove('spotlight-animate');
+    requestAnimationFrame(() => {
+      frameEl?.classList.add('spotlight-animate');
+    });
+    setTimeout(() => frameEl?.classList.remove('spotlight-animate'), 600);
+  };
+
+  nextBtn?.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % photoSpotlightMemories.length;
+    render();
+  });
+
+  randomBtn?.addEventListener('click', () => {
+    let nextIndex = Math.floor(Math.random() * photoSpotlightMemories.length);
+    if (nextIndex === currentIndex && photoSpotlightMemories.length > 1) {
+      nextIndex = (nextIndex + 1) % photoSpotlightMemories.length;
+    }
+    currentIndex = nextIndex;
+    render();
+  });
+
+  render();
+}
+
+function initAuroraMode() {
+  const btnAurora = document.getElementById('btn-aurora-mode');
+  if (!btnAurora) return;
+
+  btnAurora.addEventListener('click', () => {
+    const enabled = document.body.classList.toggle('aurora-mode');
+    btnAurora.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    btnAurora.textContent = enabled ? '🌌 Aurora Mode On' : '🌌 Aurora Mode';
+  });
+}
+
+function initSpotlightShortcut() {
+  const btnSpotlight = document.getElementById('btn-spotlight');
+  const spotlightSection = document.getElementById('spotlight');
+  btnSpotlight?.addEventListener('click', () => {
+    spotlightSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
 // ====== Main Initialization ======
 window.addEventListener('DOMContentLoaded', () => {
   fillDynamicText();
@@ -320,6 +410,9 @@ window.addEventListener('DOMContentLoaded', () => {
   updateDaysCount();
   initWishWall();
   initCakeCandles();
+  initPhotoSpotlight();
+  initAuroraMode();
+  initSpotlightShortcut();
   
   // Update days count every second
   setInterval(updateDaysCount, 1000);
@@ -679,7 +772,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function sharePage() {
     const data = { 
       title: `${FRIEND_NAME}'s Birthday! 🎉`, 
-      text: `Join me in celebrating ${FRIEND_NAME} on 3 Dec 2025! 🎊`, 
+      text: `Join me in celebrating ${FRIEND_NAME} on 14 Dec 2025! 🎊`, 
       url: location.href 
     };
     if (navigator.share) {
@@ -871,17 +964,17 @@ function initTrivia() {
 
   const questions = [
     {
-      question: "What's Aryan's favorite way to celebrate?",
+      question: "What's Preeti's favorite way to celebrate?",
       options: ["Dancing all night", "Cozy movie marathon", "Adventure outdoors", "Dinner with friends"],
       correct: 0
     },
     {
-      question: "What makes Aryan laugh the most?",
+      question: "What makes Preeti laugh the most?",
       options: ["Puns and wordplay", "Funny videos", "Inside jokes", "All of the above"],
       correct: 3
     },
     {
-      question: "Aryan's dream birthday gift would be:",
+      question: "Preeti's dream birthday gift would be:",
       options: ["A surprise party", "A heartfelt letter", "An adventure trip", "All of the above"],
       correct: 3
     },
@@ -891,7 +984,7 @@ function initTrivia() {
       correct: 2
     },
     {
-      question: "What's Aryan's superpower?",
+      question: "What's Preeti's superpower?",
       options: ["Making everyone smile", "Being incredibly kind", "Spreading positivity", "All of the above"],
       correct: 3
     }
@@ -964,7 +1057,7 @@ function initTrivia() {
     optionsContainer.innerHTML = '';
     
     const message = score === questions.length 
-      ? "Perfect! You know Aryan so well! 💯" 
+      ? "Perfect! You know Preeti so well! 💯" 
       : score >= questions.length / 2 
       ? "Great job! You're an awesome friend! 🌟"
       : "Not bad! There's always more to learn about each other! 💙";
