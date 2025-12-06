@@ -30,6 +30,12 @@ const photoSpotlightMemories = [
     title: 'Calm & Cozy',
     description: 'Soft smiles, hot cocoa, and the calm before the party takes off.',
     mood: 'Dreamy Pastels'
+  },
+  {
+    src: 'image/p5.jpeg',
+    title: 'Special Moment',
+    description: 'Another beautiful memory captured in time, celebrating life and friendship.',
+    mood: 'Pure Joy'
   }
 ];
 
@@ -52,7 +58,17 @@ function fillDynamicText() {
   if (msg) msg.textContent = `From ${YOUR_NAME} — This isn't just another birthday website. It's an interactive experience designed to celebrate YOU! Explore 43+ unique features, play games, discover surprises, and enjoy every moment. Let's make this birthday unforgettable! 🎊`;
   if (countdownNote) countdownNote.textContent = `Your special day is coming up, ${FRIEND_NAME}! The countdown is on! ⏰`;
   if (specialMsg) specialMsg.textContent = `Hey ${FRIEND_NAME}! 🎉 Another year, another adventure! You bring energy, laughter, and awesomeness everywhere you go. This year is YOUR year to shine even brighter. Keep being the incredible person you are, chase those dreams, and know that you've got friends who've got your back. Here's to new experiences, epic memories, and all the good things coming your way! Cheers to you! 🎂✨ — ${YOUR_NAME}`;
-  if (footerText) footerText.innerHTML = `Built with code & creativity by ${YOUR_NAME} for ${FRIEND_NAME}'s special day • <span id="year"></span>`;
+  if (footerText) {
+    footerText.innerHTML = `Made with ❤️ for <strong>${FRIEND_NAME}</strong> • <span id="year"></span>`;
+  }
+  
+  // Add portfolio link after footer text
+  const footer = document.querySelector('.footer .container');
+  if (footer && !footer.querySelector('.footer-portfolio-link')) {
+    const portfolioLink = document.createElement('small');
+    portfolioLink.innerHTML = `<br><a href="https://arju1234n.github.io/Arjun-portfollio/" target="_blank" rel="noopener noreferrer" class="footer-link">Arjun by Preeti</a>`;
+    footer.appendChild(portfolioLink);
+  }
 }
 
 // ====== Smooth Scroll for Navbar ======
@@ -398,24 +414,124 @@ function initSpotlightShortcut() {
   });
 }
 
+// ====== Attractive Intro Screen ======
+function initIntroScreen() {
+  const introScreen = document.getElementById('intro-screen');
+  const particleCanvas = document.getElementById('intro-particles');
+  const body = document.body;
+  
+  if (!introScreen) return;
+  
+  // Add active class to body
+  body.classList.add('intro-active');
+  
+  // Create particle animation on canvas
+  if (particleCanvas) {
+    const ctx = particleCanvas.getContext('2d');
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+    
+    const particles = [];
+    const particleCount = 50;
+    
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * particleCanvas.width,
+        y: Math.random() * particleCanvas.height,
+        radius: Math.random() * 3 + 1,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        opacity: Math.random() * 0.5 + 0.3
+      });
+    }
+    
+    function animateParticles() {
+      ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      
+      particles.forEach(particle => {
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+        
+        if (particle.x < 0 || particle.x > particleCanvas.width) particle.speedX *= -1;
+        if (particle.y < 0 || particle.y > particleCanvas.height) particle.speedY *= -1;
+        
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
+        ctx.fill();
+      });
+      
+      requestAnimationFrame(animateParticles);
+    }
+    
+    animateParticles();
+    
+    // Resize handler
+    window.addEventListener('resize', () => {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    });
+  }
+  
+  // Remove intro screen after animation
+  setTimeout(() => {
+    introScreen.style.display = 'none';
+    body.classList.remove('intro-active');
+    
+    // Fade in main content
+    const main = document.querySelector('main');
+    const navbar = document.querySelector('.navbar');
+    if (main) {
+      main.style.opacity = '0';
+      main.style.transition = 'opacity 0.8s ease-in-out';
+      setTimeout(() => {
+        main.style.opacity = '1';
+      }, 100);
+    }
+    if (navbar) {
+      navbar.style.opacity = '0';
+      navbar.style.transition = 'opacity 0.8s ease-in-out';
+      setTimeout(() => {
+        navbar.style.opacity = '1';
+      }, 100);
+    }
+  }, 4200); // 3.5s animation + 0.7s buffer
+  
+  // Allow click to skip intro
+  introScreen.addEventListener('click', () => {
+    introScreen.style.display = 'none';
+    body.classList.remove('intro-active');
+    const main = document.querySelector('main');
+    const navbar = document.querySelector('.navbar');
+    if (main) main.style.opacity = '1';
+    if (navbar) navbar.style.opacity = '1';
+  });
+}
+
 // ====== Main Initialization ======
 window.addEventListener('DOMContentLoaded', () => {
-  fillDynamicText();
-  startCountdown();
-  initForm();
-  setYear();
+  // Initialize intro screen first
+  initIntroScreen();
   
-  // Initialize new features
-  updateBirthdayColor();
-  updateDaysCount();
-  initWishWall();
-  initCakeCandles();
-  initPhotoSpotlight();
-  initAuroraMode();
-  initSpotlightShortcut();
+  // Initialize other features after a short delay
+  setTimeout(() => {
+    fillDynamicText();
+    startCountdown();
+    initForm();
+    setYear();
   
-  // Update days count every second
-  setInterval(updateDaysCount, 1000);
+    // Initialize new features
+    updateBirthdayColor();
+    updateDaysCount();
+    initWishWall();
+    initCakeCandles();
+    initPhotoSpotlight();
+    initAuroraMode();
+    initSpotlightShortcut();
+  
+    // Update days count every second
+    setInterval(updateDaysCount, 1000);
+  }, 100);
 
   function ensureCanvas(id, zIndex = '9998') {
     let c = document.getElementById(id);
@@ -893,24 +1009,49 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   }
 
-  // Initialize Everything
-  initControls();
-  initScrollReveal();
-  init3DGallery();
-  initTrivia();
-  initParticleText();
-  initParallax();
-  initSpinWheel();
-  initPhotoBooth();
-  initCakeCutting();
-  initGiftUnwrapping();
-  initBirthdaySong();
-  initVoiceWishes();
-  initWishWall();
-  initPersonalityQuiz();
-  initFortuneCookie();
-  initTimeCapsule();
-  initBalloonPop();
+  // Initialize Everything (with delay to let intro play)
+  setTimeout(() => {
+    initControls();
+    initScrollReveal();
+    init3DGallery();
+    initTrivia();
+    initParticleText();
+    initParallax();
+    initSpinWheel();
+    initPhotoBooth();
+    initCakeCutting();
+    initGiftUnwrapping();
+    initBirthdaySong();
+    initVoiceWishes();
+    initWishWall();
+    initPersonalityQuiz();
+    initFortuneCookie();
+    initTimeCapsule();
+    initBalloonPop();
+    initVirtualFireworks();
+    initStoryBook();
+    initMusicComposer();
+    initMagic8Ball();
+    initMoodMeter();
+    initWordCloud();
+    initAICompliment();
+    initBirthdayBingo();
+    initScratchCard();
+    initMemoryLane();
+    initWishesTree();
+    initConfettiCannon();
+    initHelpModal();
+    initMemoryGame();
+    initCursorTrail();
+    initKonamiCode();
+    initImageSlideshow();
+    initPhotoPuzzle();
+    initPhotoMemory();
+    initImageCollage();
+    initPhotoTimeline();
+    initPhotoStory();
+    initBirthdayVideo();
+  }, 500);
 });
 
 // ==================== ADVANCED FEATURES ====================
@@ -1117,13 +1258,24 @@ function initParticleText() {
   const btnParticle = document.getElementById('btn-particle-text');
   let isActive = false;
 
-  btnParticle?.addEventListener('click', () => {
+  if (!canvas || !btnParticle) return;
+
+  btnParticle.addEventListener('click', () => {
     isActive = !isActive;
     if (isActive) {
+      canvas.style.display = 'block';
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
+      canvas.style.zIndex = '9999';
+      canvas.style.pointerEvents = 'none';
       canvas.classList.add('active');
       btnParticle.classList.add('active');
       animateParticleText(canvas);
     } else {
+      canvas.style.display = 'none';
       canvas.classList.remove('active');
       btnParticle.classList.remove('active');
     }
@@ -1136,7 +1288,7 @@ function animateParticleText(canvas) {
   canvas.height = window.innerHeight;
 
   const messages = [
-    "HAPPY BIRTHDAY ARYAN! 🎉",
+    `HAPPY BIRTHDAY ${FRIEND_NAME}! 🎉`,
     "YOU'RE AMAZING! ✨",
     "BEST WISHES! 🎂",
     "CELEBRATE BIG! 🎊"
@@ -6362,25 +6514,47 @@ if (document.readyState === 'loading') {
   initPartyImageInteractions();
 }
 
-// ==================== REAL MUSIC PLAYER WITH YOUR MP3 ====================
+// ==================== REAL MUSIC PLAYER WITH ALL YOUR MP3s ====================
 function initRealMusicPlayer() {
+  // All your music files
+  const playlist = [
+    { file: 'happy-birthday-357371.mp3', title: 'Happy Birthday Song', icon: '🎵' },
+    { file: 'Happy-Birthday-English-2.mp3', title: 'Happy Birthday (English)', icon: '🎂' },
+    { file: 'music1.mp3', title: 'Celebration Music 1', icon: '🎉' },
+    { file: 'music-3.mp3', title: 'Celebration Music 2', icon: '🎊' },
+    { file: 'music-4.mp3', title: 'Celebration Music 3', icon: '🎈' }
+  ];
+  
+  let currentSongIndex = 0;
+  let isShuffled = false;
+  let shuffledPlaylist = [...playlist];
+  let isPlaying = false;
+  
   // Create and inject audio element
   const audio = document.createElement('audio');
   audio.id = 'birthday-audio';
   audio.preload = 'auto';
-  audio.innerHTML = '<source src="music/happy-birthday-357371.mp3" type="audio/mpeg">';
   document.body.appendChild(audio);
   
   const playBtn = document.getElementById('play-music');
   const pauseBtn = document.getElementById('pause-music');
   const stopBtn = document.getElementById('stop-music');
   const volumeSlider = document.getElementById('volume-slider');
+  const prevBtn = document.getElementById('prev-song');
+  const nextBtn = document.getElementById('next-song');
+  const shuffleBtn = document.getElementById('shuffle-playlist');
   const albumImage = document.querySelector('.album-image');
   const albumOverlay = document.querySelector('.album-overlay');
   const visualizer = document.querySelector('.music-visualizer');
+  const songTitle = document.getElementById('current-song-title');
+  const songButtons = document.querySelectorAll('.song-btn');
+  const playlistItems = document.querySelectorAll('.playlist-item');
   
   // Set initial volume
   audio.volume = volumeSlider ? volumeSlider.value / 100 : 0.7;
+  
+  // Load first song
+  loadSong(0);
   
   // Create progress display if not exists
   let progressContainer = document.querySelector('.song-progress');
@@ -6406,9 +6580,39 @@ function initRealMusicPlayer() {
   const totalTimeDisplay = document.getElementById('total-time');
   
   // Update album image to use your photo
-  if (albumImage && !albumImage.src.includes('WhatsApp')) {
-    albumImage.src = 'image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg';
+  if (albumImage && !albumImage.src.includes('p1')) {
+    albumImage.src = 'image/p1.jpeg';
     albumImage.alt = 'Birthday Album Cover';
+  }
+  
+  // Load a song
+  function loadSong(index) {
+    const activePlaylist = isShuffled ? shuffledPlaylist : playlist;
+    currentSongIndex = index;
+    const song = activePlaylist[index];
+    
+    audio.src = `music/${song.file}`;
+    audio.load();
+    
+    // Update UI
+    if (songTitle) songTitle.textContent = song.title;
+    
+    // Update song buttons
+    songButtons.forEach((btn, i) => {
+      const btnSong = btn.dataset.song;
+      btn.classList.toggle('active', btnSong === song.file);
+    });
+    
+    // Update playlist items
+    playlistItems.forEach((item, i) => {
+      const itemSong = item.dataset.song;
+      item.classList.toggle('active', itemSong === song.file);
+    });
+    
+    // Auto-play if was playing
+    if (isPlaying) {
+      audio.play().catch(e => console.log('Auto-play prevented:', e));
+    }
   }
   
   // Format time helper
@@ -6429,14 +6633,50 @@ function initRealMusicPlayer() {
     }
   }
   
+  // Play next song
+  function playNext() {
+    const activePlaylist = isShuffled ? shuffledPlaylist : playlist;
+    const nextIndex = (currentSongIndex + 1) % activePlaylist.length;
+    loadSong(nextIndex);
+  }
+  
+  // Play previous song
+  function playPrev() {
+    const activePlaylist = isShuffled ? shuffledPlaylist : playlist;
+    const prevIndex = (currentSongIndex - 1 + activePlaylist.length) % activePlaylist.length;
+    loadSong(prevIndex);
+  }
+  
+  // Shuffle playlist
+  function shufflePlaylist() {
+    isShuffled = !isShuffled;
+    if (isShuffled) {
+      shuffledPlaylist = [...playlist].sort(() => Math.random() - 0.5);
+      // Find current song in shuffled list
+      const currentSong = playlist[currentSongIndex];
+      const newIndex = shuffledPlaylist.findIndex(s => s.file === currentSong.file);
+      currentSongIndex = newIndex >= 0 ? newIndex : 0;
+    }
+    if (shuffleBtn) {
+      shuffleBtn.classList.toggle('active', isShuffled);
+      shuffleBtn.textContent = isShuffled ? '🔀 Shuffled' : '🔀 Shuffle';
+    }
+    showNotification(isShuffled ? '🔀 Playlist Shuffled!' : '🔀 Shuffle Off', 'info');
+  }
+  
   // Play button
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      audio.play();
-      if (albumImage) albumImage.classList.add('spinning');
-      if (albumOverlay) albumOverlay.textContent = '⏸️';
-      if (visualizer) visualizer.classList.add('playing');
-      showNotification('🎵 Playing Birthday Song!', 'success');
+      audio.play().then(() => {
+        isPlaying = true;
+        if (albumImage) albumImage.classList.add('spinning');
+        if (albumOverlay) albumOverlay.textContent = '⏸️';
+        if (visualizer) visualizer.classList.add('playing');
+        showNotification(`🎵 Playing ${playlist[currentSongIndex].title}!`, 'success');
+      }).catch(e => {
+        console.log('Play error:', e);
+        showNotification('⚠️ Please interact with the page first to play music', 'info');
+      });
     });
   }
   
@@ -6444,6 +6684,7 @@ function initRealMusicPlayer() {
   if (pauseBtn) {
     pauseBtn.addEventListener('click', () => {
       audio.pause();
+      isPlaying = false;
       if (albumImage) albumImage.classList.remove('spinning');
       if (albumOverlay) albumOverlay.textContent = '▶️';
       if (visualizer) visualizer.classList.remove('playing');
@@ -6456,6 +6697,7 @@ function initRealMusicPlayer() {
     stopBtn.addEventListener('click', () => {
       audio.pause();
       audio.currentTime = 0;
+      isPlaying = false;
       if (albumImage) albumImage.classList.remove('spinning');
       if (albumOverlay) albumOverlay.textContent = '▶️';
       if (visualizer) visualizer.classList.remove('playing');
@@ -6464,6 +6706,59 @@ function initRealMusicPlayer() {
       showNotification('⏹️ Music Stopped', 'info');
     });
   }
+  
+  // Previous button
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      playPrev();
+      if (isPlaying) {
+        audio.play().catch(e => console.log('Play error:', e));
+      }
+    });
+  }
+  
+  // Next button
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      playNext();
+      if (isPlaying) {
+        audio.play().catch(e => console.log('Play error:', e));
+      }
+    });
+  }
+  
+  // Shuffle button
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener('click', shufflePlaylist);
+  }
+  
+  // Song selector buttons
+  songButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const songFile = btn.dataset.song;
+      const index = playlist.findIndex(s => s.file === songFile);
+      if (index >= 0) {
+        loadSong(index);
+        if (isPlaying) {
+          audio.play().catch(e => console.log('Play error:', e));
+        }
+      }
+    });
+  });
+  
+  // Playlist items
+  playlistItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const songFile = item.dataset.song;
+      const index = playlist.findIndex(s => s.file === songFile);
+      if (index >= 0) {
+        loadSong(index);
+        if (isPlaying) {
+          audio.play().catch(e => console.log('Play error:', e));
+        }
+      }
+    });
+  });
   
   // Volume control
   if (volumeSlider) {
@@ -6490,15 +6785,30 @@ function initRealMusicPlayer() {
     if (totalTimeDisplay) {
       totalTimeDisplay.textContent = formatTime(audio.duration);
     }
+    // Update playlist duration
+    playlistItems.forEach((item) => {
+      if (item.dataset.song === playlist[currentSongIndex].file) {
+        const durationSpan = item.querySelector('.playlist-duration');
+        if (durationSpan) {
+          durationSpan.textContent = formatTime(audio.duration);
+        }
+      }
+    });
   });
   
-  // When song ends
+  // When song ends, play next
   audio.addEventListener('ended', () => {
     if (albumImage) albumImage.classList.remove('spinning');
     if (albumOverlay) albumOverlay.textContent = '▶️';
     if (visualizer) visualizer.classList.remove('playing');
     if (progressBar) progressBar.style.width = '0%';
-    showNotification('🎉 Song Finished!', 'success');
+    showNotification('🎉 Song Finished! Playing next...', 'success');
+    setTimeout(() => {
+      playNext();
+      if (isPlaying) {
+        audio.play().catch(e => console.log('Play error:', e));
+      }
+    }, 1000);
   });
   
   // Click on progress bar to seek
@@ -6513,7 +6823,7 @@ function initRealMusicPlayer() {
     });
   }
   
-  console.log('✅ Real music player initialized with your MP3!');
+  console.log('✅ Music player initialized with all 5 songs!');
 }
 
 // Initialize real music player
@@ -7790,6 +8100,986 @@ function initGlowingPathTracer() {
   
   animate();
   console.log('✅ Glowing Path Tracer initialized successfully');
+}
+
+// ==================== NEW IMAGE FEATURES ====================
+
+// All available images
+const allImages = [
+  'image/p1.jpeg',
+  'image/p2.jpeg',
+  'image/p3.jpeg',
+  'image/p4.jpeg',
+  'image/p5.jpeg'
+];
+
+// Image Slideshow Carousel
+function initImageSlideshow() {
+  const section = document.getElementById('image-slideshow');
+  const btn = document.getElementById('btn-image-slideshow');
+  const track = document.getElementById('slideshow-track');
+  const thumbnails = document.getElementById('slideshow-thumbnails');
+  const prevBtn = document.getElementById('slideshow-prev');
+  const nextBtn = document.getElementById('slideshow-next');
+  const playPauseBtn = document.getElementById('slideshow-play-pause');
+  const shuffleBtn = document.getElementById('slideshow-shuffle');
+  const currentSpan = document.getElementById('slideshow-current');
+  const totalSpan = document.getElementById('slideshow-total');
+  
+  if (!section || !btn) return;
+  
+  let currentIndex = 0;
+  let isPlaying = false;
+  let autoPlayInterval = null;
+  
+  // Create slideshow items
+  function createSlideshow() {
+    track.innerHTML = '';
+    thumbnails.innerHTML = '';
+    totalSpan.textContent = allImages.length;
+    
+    allImages.forEach((src, index) => {
+      // Main slide
+      const slide = document.createElement('div');
+      slide.className = 'slideshow-slide';
+      slide.dataset.index = index;
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Memory ${index + 1}`;
+      slide.appendChild(img);
+      track.appendChild(slide);
+      
+      // Thumbnail
+      const thumb = document.createElement('div');
+      thumb.className = 'slideshow-thumbnail';
+      thumb.dataset.index = index;
+      const thumbImg = document.createElement('img');
+      thumbImg.src = src;
+      thumbImg.alt = `Thumbnail ${index + 1}`;
+      thumb.appendChild(thumbImg);
+      thumb.addEventListener('click', () => goToSlide(index));
+      thumbnails.appendChild(thumb);
+    });
+    
+    updateSlideshow();
+  }
+  
+  function goToSlide(index) {
+    currentIndex = index;
+    updateSlideshow();
+  }
+  
+  function updateSlideshow() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    currentSpan.textContent = currentIndex + 1;
+    
+    // Update active thumbnail
+    thumbnails.querySelectorAll('.slideshow-thumbnail').forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === currentIndex);
+    });
+  }
+  
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % allImages.length;
+    updateSlideshow();
+  }
+  
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+    updateSlideshow();
+  }
+  
+  function toggleAutoPlay() {
+    isPlaying = !isPlaying;
+    playPauseBtn.textContent = isPlaying ? '⏸️ Pause' : '▶️ Play';
+    
+    if (isPlaying) {
+      autoPlayInterval = setInterval(nextSlide, 3000);
+    } else {
+      clearInterval(autoPlayInterval);
+    }
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+      createSlideshow();
+    }
+  });
+  
+  prevBtn?.addEventListener('click', prevSlide);
+  nextBtn?.addEventListener('click', nextSlide);
+  playPauseBtn?.addEventListener('click', toggleAutoPlay);
+  shuffleBtn?.addEventListener('click', () => {
+    allImages.sort(() => Math.random() - 0.5);
+    createSlideshow();
+  });
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (section.style.display === 'block') {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    }
+  });
+}
+
+// Photo Puzzle Game
+function initPhotoPuzzle() {
+  const section = document.getElementById('photo-puzzle');
+  const btn = document.getElementById('btn-photo-puzzle');
+  const board = document.getElementById('photo-puzzle-board');
+  const startBtn = document.getElementById('puzzle-start-btn');
+  const hintBtn = document.getElementById('puzzle-hint-btn');
+  const solveBtn = document.getElementById('puzzle-solve-btn');
+  const difficultySelect = document.getElementById('puzzle-difficulty');
+  const imageSelect = document.getElementById('puzzle-image-select');
+  const movesSpan = document.getElementById('puzzle-moves');
+  const timeSpan = document.getElementById('puzzle-time');
+  const completeDiv = document.getElementById('puzzle-complete');
+  
+  if (!section || !btn) return;
+  
+  let gridSize = 4;
+  let puzzle = [];
+  let emptyPos = null;
+  let moves = 0;
+  let startTime = null;
+  let timerInterval = null;
+  let currentImage = 'p1.jpeg';
+  
+  function createPuzzle() {
+    board.innerHTML = '';
+    moves = 0;
+    movesSpan.textContent = '0';
+    startTime = Date.now();
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(updateTimer, 1000);
+    
+    const size = gridSize * gridSize;
+    puzzle = Array.from({ length: size - 1 }, (_, i) => i + 1);
+    puzzle.push(null);
+    emptyPos = size - 1;
+    
+    shufflePuzzle();
+    renderPuzzle();
+    
+    startBtn.disabled = true;
+    hintBtn.disabled = false;
+    solveBtn.disabled = false;
+  }
+  
+  function shufflePuzzle() {
+    for (let i = 0; i < 1000; i++) {
+      const directions = [];
+      const row = Math.floor(emptyPos / gridSize);
+      const col = emptyPos % gridSize;
+      
+      if (row > 0) directions.push(emptyPos - gridSize);
+      if (row < gridSize - 1) directions.push(emptyPos + gridSize);
+      if (col > 0) directions.push(emptyPos - 1);
+      if (col < gridSize - 1) directions.push(emptyPos + 1);
+      
+      const randomDir = directions[Math.floor(Math.random() * directions.length)];
+      [puzzle[emptyPos], puzzle[randomDir]] = [puzzle[randomDir], puzzle[emptyPos]];
+      emptyPos = randomDir;
+    }
+  }
+  
+  function renderPuzzle() {
+    board.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+    board.innerHTML = '';
+    
+    puzzle.forEach((value, index) => {
+      const piece = document.createElement('div');
+      piece.className = 'puzzle-piece';
+      
+      if (value !== null) {
+        const img = document.createElement('img');
+        const row = Math.floor((value - 1) / gridSize);
+        const col = (value - 1) % gridSize;
+        img.src = `image/${currentImage}`;
+        img.style.objectPosition = `${-col * (100 / gridSize)}% ${-row * (100 / gridSize)}%`;
+        img.style.width = `${gridSize * 100}%`;
+        img.style.height = `${gridSize * 100}%`;
+        piece.appendChild(img);
+        piece.dataset.value = value;
+        piece.addEventListener('click', () => movePiece(index));
+      } else {
+        piece.className = 'puzzle-piece empty';
+      }
+      
+      board.appendChild(piece);
+    });
+  }
+  
+  function movePiece(index) {
+    const row = Math.floor(index / gridSize);
+    const col = index % gridSize;
+    const emptyRow = Math.floor(emptyPos / gridSize);
+    const emptyCol = emptyPos % gridSize;
+    
+    if ((row === emptyRow && Math.abs(col - emptyCol) === 1) ||
+        (col === emptyCol && Math.abs(row - emptyRow) === 1)) {
+      [puzzle[index], puzzle[emptyPos]] = [puzzle[emptyPos], puzzle[index]];
+      emptyPos = index;
+      moves++;
+      movesSpan.textContent = moves;
+      renderPuzzle();
+      checkComplete();
+    }
+  }
+  
+  function checkComplete() {
+    const isComplete = puzzle.every((value, index) => 
+      value === null || value === index + 1
+    );
+    
+    if (isComplete) {
+      clearInterval(timerInterval);
+      completeDiv.style.display = 'block';
+      document.getElementById('puzzle-complete-message').textContent = 
+        `🎉 Solved in ${moves} moves! Time: ${timeSpan.textContent}`;
+    }
+  }
+  
+  function updateTimer() {
+    if (!startTime) return;
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    timeSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  
+  startBtn?.addEventListener('click', createPuzzle);
+  difficultySelect?.addEventListener('change', (e) => {
+    gridSize = e.target.value === 'easy' ? 3 : e.target.value === 'medium' ? 4 : 5;
+  });
+  imageSelect?.addEventListener('change', (e) => {
+    currentImage = e.target.value;
+  });
+  solveBtn?.addEventListener('click', () => {
+    puzzle = Array.from({ length: gridSize * gridSize - 1 }, (_, i) => i + 1);
+    puzzle.push(null);
+    emptyPos = puzzle.length - 1;
+    renderPuzzle();
+    checkComplete();
+  });
+}
+
+// Photo Memory Game
+function initPhotoMemory() {
+  const section = document.getElementById('photo-memory');
+  const btn = document.getElementById('btn-photo-memory');
+  const grid = document.getElementById('photo-memory-grid');
+  const startBtn = document.getElementById('memory-start-btn');
+  const resetBtn = document.getElementById('memory-reset-btn');
+  const pairsFoundSpan = document.getElementById('memory-pairs-found');
+  const totalPairsSpan = document.getElementById('memory-total-pairs');
+  const movesSpan = document.getElementById('memory-moves-count');
+  const timeSpan = document.getElementById('memory-time-count');
+  const completeDiv = document.getElementById('memory-complete');
+  
+  if (!section || !btn) return;
+  
+  let cards = [];
+  let flippedCards = [];
+  let matchedPairs = 0;
+  let moves = 0;
+  let startTime = null;
+  let timerInterval = null;
+  let isGameActive = false;
+  
+  function createGame() {
+    grid.innerHTML = '';
+    cards = [];
+    flippedCards = [];
+    matchedPairs = 0;
+    moves = 0;
+    isGameActive = true;
+    startTime = Date.now();
+    
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(updateTimer, 1000);
+    
+    // Create pairs from images
+    const imagePairs = [...allImages, ...allImages];
+    imagePairs.sort(() => Math.random() - 0.5);
+    
+    totalPairsSpan.textContent = allImages.length;
+    pairsFoundSpan.textContent = '0';
+    movesSpan.textContent = '0';
+    
+    imagePairs.forEach((src, index) => {
+      const card = document.createElement('div');
+      card.className = 'memory-card';
+      card.dataset.index = index;
+      card.dataset.src = src;
+      
+      const front = document.createElement('div');
+      front.className = 'memory-card-front';
+      front.innerHTML = '🎴';
+      
+      const back = document.createElement('div');
+      back.className = 'memory-card-back';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Memory card';
+      back.appendChild(img);
+      
+      card.appendChild(front);
+      card.appendChild(back);
+      
+      card.addEventListener('click', () => flipCard(card));
+      grid.appendChild(card);
+      cards.push(card);
+    });
+    
+    completeDiv.style.display = 'none';
+  }
+  
+  function flipCard(card) {
+    if (!isGameActive || card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+    
+    card.classList.add('flipped');
+    flippedCards.push(card);
+    
+    if (flippedCards.length === 2) {
+      moves++;
+      movesSpan.textContent = moves;
+      
+      const [card1, card2] = flippedCards;
+      if (card1.dataset.src === card2.dataset.src) {
+        setTimeout(() => {
+          card1.classList.add('matched');
+          card2.classList.add('matched');
+          matchedPairs++;
+          pairsFoundSpan.textContent = matchedPairs;
+          flippedCards = [];
+          
+          if (matchedPairs === allImages.length) {
+            isGameActive = false;
+            clearInterval(timerInterval);
+            completeDiv.style.display = 'block';
+            document.getElementById('memory-complete-message').textContent = 
+              `🎉 Amazing! You found all pairs in ${moves} moves! Time: ${timeSpan.textContent}`;
+          }
+        }, 500);
+      } else {
+        setTimeout(() => {
+          card1.classList.remove('flipped');
+          card2.classList.remove('flipped');
+          flippedCards = [];
+        }, 1000);
+      }
+    }
+  }
+  
+  function updateTimer() {
+    if (!startTime) return;
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    timeSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  
+  startBtn?.addEventListener('click', createGame);
+  resetBtn?.addEventListener('click', createGame);
+  document.getElementById('memory-play-again-btn')?.addEventListener('click', createGame);
+}
+
+// Image Collage Generator
+function initImageCollage() {
+  const section = document.getElementById('image-collage');
+  const btn = document.getElementById('btn-image-collage');
+  const canvas = document.getElementById('collage-canvas');
+  const generateBtn = document.getElementById('collage-generate-btn');
+  const downloadBtn = document.getElementById('collage-download-btn');
+  const shuffleBtn = document.getElementById('collage-shuffle-btn');
+  const layoutSelect = document.getElementById('collage-layout');
+  
+  if (!section || !btn || !canvas) return;
+  
+  const ctx = canvas.getContext('2d');
+  canvas.width = 800;
+  canvas.height = 800;
+  
+  function generateCollage() {
+    const layout = layoutSelect.value;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Add background
+    ctx.fillStyle = '#f0f0f0';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    if (layout === 'grid') {
+      // 2x3 grid
+      const cols = 2;
+      const rows = 3;
+      const cellWidth = canvas.width / cols;
+      const cellHeight = canvas.height / rows;
+      
+      allImages.forEach((src, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        if (row < rows) {
+          drawImageInCell(src, col * cellWidth, row * cellHeight, cellWidth, cellHeight);
+        }
+      });
+    } else if (layout === 'mosaic') {
+      // Random sizes
+      allImages.forEach((src, i) => {
+        const x = Math.random() * (canvas.width - 150);
+        const y = Math.random() * (canvas.height - 150);
+        const size = 100 + Math.random() * 100;
+        drawImageInCell(src, x, y, size, size);
+      });
+    } else if (layout === 'polaroid') {
+      // Polaroid style
+      allImages.forEach((src, i) => {
+        const x = 50 + (i % 2) * 400;
+        const y = 50 + Math.floor(i / 2) * 250;
+        drawPolaroid(src, x, y);
+      });
+    }
+    
+    // Add text if enabled
+    if (document.getElementById('collage-add-text')?.checked) {
+      ctx.fillStyle = '#333';
+      ctx.font = 'bold 40px Poppins';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Happy Birthday ${FRIEND_NAME}!`, canvas.width / 2, 50);
+    }
+    
+    downloadBtn.disabled = false;
+  }
+  
+  function drawImageInCell(src, x, y, width, height) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.save();
+      if (document.getElementById('collage-add-frames')?.checked) {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(x, y, width, height);
+      }
+      ctx.drawImage(img, x + 5, y + 5, width - 10, height - 10);
+      ctx.restore();
+    };
+    img.src = src;
+  }
+  
+  function drawPolaroid(src, x, y) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x, y, 300, 350);
+      ctx.drawImage(img, x + 20, y + 20, 260, 260);
+      ctx.fillStyle = '#333';
+      ctx.font = '20px Poppins';
+      ctx.fillText('Memory', x + 150, y + 320);
+    };
+    img.src = src;
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+      generateCollage();
+    }
+  });
+  
+  generateBtn?.addEventListener('click', generateCollage);
+  shuffleBtn?.addEventListener('click', () => {
+    allImages.sort(() => Math.random() - 0.5);
+    generateCollage();
+  });
+  downloadBtn?.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `birthday-collage-${FRIEND_NAME}.png`;
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+}
+
+// Photo Timeline
+function initPhotoTimeline() {
+  const section = document.getElementById('photo-timeline');
+  const btn = document.getElementById('btn-photo-timeline');
+  const eventsContainer = document.getElementById('timeline-events');
+  const autoPlayBtn = document.getElementById('timeline-auto-play');
+  const pauseBtn = document.getElementById('timeline-pause');
+  const resetBtn = document.getElementById('timeline-reset');
+  
+  if (!section || !btn) return;
+  
+  let currentEvent = 0;
+  let autoPlayInterval = null;
+  
+  const timelineEvents = allImages.map((src, i) => ({
+    image: src,
+    title: `Memory ${i + 1}`,
+    description: `A special moment captured in time - ${FRIEND_NAME}'s birthday celebration!`,
+    date: `2025-${String(i + 1).padStart(2, '0')}-14`
+  }));
+  
+  function createTimeline() {
+    eventsContainer.innerHTML = '';
+    
+    timelineEvents.forEach((event, index) => {
+      const eventDiv = document.createElement('div');
+      eventDiv.className = 'timeline-event';
+      eventDiv.dataset.index = index;
+      
+      const isLeft = index % 2 === 0;
+      eventDiv.classList.add(isLeft ? 'left' : 'right');
+      
+      eventDiv.innerHTML = `
+        <div class="timeline-content">
+          <div class="timeline-date">${event.date}</div>
+          <h3>${event.title}</h3>
+          <p>${event.description}</p>
+          <img src="${event.image}" alt="${event.title}">
+        </div>
+      `;
+      
+      eventDiv.addEventListener('click', () => showEvent(index));
+      eventsContainer.appendChild(eventDiv);
+    });
+    
+    showEvent(0);
+  }
+  
+  function showEvent(index) {
+    currentEvent = index;
+    eventsContainer.querySelectorAll('.timeline-event').forEach((ev, i) => {
+      ev.classList.toggle('active', i === index);
+    });
+    eventsContainer.scrollTo({
+      left: 0,
+      top: eventsContainer.querySelectorAll('.timeline-event')[index].offsetTop - 100,
+      behavior: 'smooth'
+    });
+  }
+  
+  function startAutoPlay() {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+    autoPlayInterval = setInterval(() => {
+      currentEvent = (currentEvent + 1) % timelineEvents.length;
+      showEvent(currentEvent);
+    }, 3000);
+  }
+  
+  function stopAutoPlay() {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+      createTimeline();
+    }
+  });
+  
+  autoPlayBtn?.addEventListener('click', startAutoPlay);
+  pauseBtn?.addEventListener('click', stopAutoPlay);
+  resetBtn?.addEventListener('click', () => {
+    stopAutoPlay();
+    showEvent(0);
+  });
+}
+
+// Photo Story Creator
+function initPhotoStory() {
+  const section = document.getElementById('photo-story');
+  const btn = document.getElementById('btn-photo-story');
+  const pagesContainer = document.getElementById('story-pages');
+  const addPageBtn = document.getElementById('story-add-page');
+  const removePageBtn = document.getElementById('story-remove-page');
+  const previewBtn = document.getElementById('story-preview');
+  const saveBtn = document.getElementById('story-save');
+  const previewModal = document.getElementById('story-preview-modal');
+  const closePreview = document.getElementById('story-close-preview');
+  const templateBtns = document.querySelectorAll('.template-btn');
+  
+  if (!section || !btn) return;
+  
+  let storyPages = [];
+  
+  function createPage(imageIndex = 0) {
+    return {
+      image: allImages[imageIndex] || allImages[0],
+      caption: `Page ${storyPages.length + 1} - Write your story here!`,
+      title: `Chapter ${storyPages.length + 1}`
+    };
+  }
+  
+  function renderPages() {
+    pagesContainer.innerHTML = '';
+    storyPages.forEach((page, index) => {
+      const pageDiv = document.createElement('div');
+      pageDiv.className = 'story-page';
+      pageDiv.innerHTML = `
+        <div class="story-page-number">Page ${index + 1}</div>
+        <select class="story-image-select" data-index="${index}">
+          ${allImages.map((img, i) => `<option value="${i}" ${page.image === img ? 'selected' : ''}>Photo ${i + 1}</option>`).join('')}
+        </select>
+        <input type="text" class="story-title-input" placeholder="Page Title" value="${page.title}" data-index="${index}">
+        <textarea class="story-caption-input" placeholder="Write your story..." data-index="${index}">${page.caption}</textarea>
+        <img src="${page.image}" alt="Story image" class="story-page-image">
+      `;
+      pagesContainer.appendChild(pageDiv);
+    });
+    
+    // Add event listeners
+    pagesContainer.querySelectorAll('.story-image-select').forEach(select => {
+      select.addEventListener('change', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        storyPages[index].image = allImages[parseInt(e.target.value)];
+        renderPages();
+      });
+    });
+    
+    pagesContainer.querySelectorAll('.story-title-input').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        storyPages[index].title = e.target.value;
+      });
+    });
+    
+    pagesContainer.querySelectorAll('.story-caption-input').forEach(textarea => {
+      textarea.addEventListener('input', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        storyPages[index].caption = e.target.value;
+      });
+    });
+  }
+  
+  function loadTemplate(template) {
+    storyPages = [];
+    allImages.forEach((img, i) => {
+      storyPages.push({
+        image: img,
+        title: template === 'birthday' ? `Birthday Memory ${i + 1}` :
+               template === 'friendship' ? `Friendship Moment ${i + 1}` :
+               template === 'adventure' ? `Adventure ${i + 1}` :
+               `Celebration ${i + 1}`,
+        caption: `This is a beautiful memory from ${FRIEND_NAME}'s special day!`
+      });
+    });
+    renderPages();
+  }
+  
+  btn.addEventListener('click', () => {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    if (section.style.display === 'block') {
+      section.scrollIntoView({ behavior: 'smooth' });
+      if (storyPages.length === 0) {
+        allImages.forEach((_, i) => storyPages.push(createPage(i)));
+        renderPages();
+      }
+    }
+  });
+  
+  addPageBtn?.addEventListener('click', () => {
+    storyPages.push(createPage());
+    renderPages();
+  });
+  
+  removePageBtn?.addEventListener('click', () => {
+    if (storyPages.length > 1) {
+      storyPages.pop();
+      renderPages();
+    }
+  });
+  
+  previewBtn?.addEventListener('click', () => {
+    const previewPages = document.getElementById('story-preview-pages');
+    previewPages.innerHTML = '';
+    storyPages.forEach((page, index) => {
+      const pageDiv = document.createElement('div');
+      pageDiv.className = 'story-preview-page';
+      pageDiv.innerHTML = `
+        <h3>${page.title}</h3>
+        <img src="${page.image}" alt="${page.title}">
+        <p>${page.caption}</p>
+      `;
+      previewPages.appendChild(pageDiv);
+    });
+    previewModal.style.display = 'flex';
+  });
+  
+  closePreview?.addEventListener('click', () => {
+    previewModal.style.display = 'none';
+  });
+  
+  templateBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      loadTemplate(btn.dataset.template);
+    });
+  });
+  
+  saveBtn?.addEventListener('click', () => {
+    const storyText = storyPages.map((page, i) => 
+      `Page ${i + 1}: ${page.title}\n${page.caption}\n\n`
+    ).join('');
+    const blob = new Blob([storyText], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.download = `${FRIEND_NAME}-birthday-story.txt`;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+  });
+}
+
+// ==================== BIRTHDAY VIDEO PLAYER ====================
+function initBirthdayVideo() {
+  const section = document.getElementById('birthday-video');
+  const btn = document.getElementById('btn-birthday-video');
+  const video = document.getElementById('birthday-video-player');
+  const overlay = document.getElementById('video-overlay');
+  const playOverlay = document.getElementById('video-play-overlay');
+  const playPauseBtn = document.getElementById('video-play-pause');
+  const prevBtn = document.getElementById('video-prev');
+  const nextBtn = document.getElementById('video-next');
+  const volumeSlider = document.getElementById('video-volume');
+  const volumeValue = document.getElementById('video-volume-value');
+  const fullscreenBtn = document.getElementById('video-fullscreen');
+  const progressBar = document.getElementById('video-progress-bar');
+  const progressFill = document.getElementById('video-progress-fill');
+  const progressHandle = document.getElementById('video-progress-handle');
+  const currentTimeSpan = document.getElementById('video-current-time');
+  const totalTimeSpan = document.getElementById('video-total-time');
+  const videoTitle = document.getElementById('video-title');
+  const videoDescription = document.getElementById('video-description');
+  const playlistItems = document.querySelectorAll('.playlist-video-item');
+  const uploadBtn = document.getElementById('video-upload-btn');
+  const uploadInput = document.getElementById('video-upload-input');
+  
+  if (!section || !btn || !video) return;
+  
+  let currentVideoIndex = 0;
+  const videos = Array.from(playlistItems).map(item => ({
+    src: item.dataset.video,
+    title: item.dataset.title,
+    description: item.dataset.description
+  }));
+  
+  function loadVideo(index) {
+    if (index < 0 || index >= videos.length) return;
+    currentVideoIndex = index;
+    const currentVideo = videos[index];
+    
+    video.src = currentVideo.src;
+    videoTitle.textContent = currentVideo.title;
+    videoDescription.textContent = currentVideo.description;
+    
+    // Update active playlist item
+    playlistItems.forEach((item, i) => {
+      item.classList.toggle('active', i === index);
+    });
+    
+    // Load video metadata
+    video.load();
+    overlay.style.display = 'flex';
+  }
+  
+  function formatTime(seconds) {
+    if (isNaN(seconds)) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${String(secs).padStart(2, '0')}`;
+  }
+  
+  function updateProgress() {
+    if (video.duration) {
+      const progress = (video.currentTime / video.duration) * 100;
+      progressFill.style.width = progress + '%';
+      progressHandle.style.left = progress + '%';
+      currentTimeSpan.textContent = formatTime(video.currentTime);
+    }
+  }
+  
+  function togglePlayPause() {
+    if (video.paused) {
+      video.play();
+      playPauseBtn.textContent = '⏸️ Pause';
+      overlay.style.display = 'none';
+    } else {
+      video.pause();
+      playPauseBtn.textContent = '▶️ Play';
+    }
+  }
+  
+  // Button click handlers
+  function showVideoSection() {
+    section.style.display = 'block';
+    section.scrollIntoView({ behavior: 'smooth' });
+    if (video.src) {
+      loadVideo(currentVideoIndex);
+    } else {
+      loadVideo(0);
+    }
+  }
+  
+  btn.addEventListener('click', () => {
+    if (section.style.display === 'none' || !section.style.display) {
+      showVideoSection();
+    } else {
+      section.style.display = 'none';
+    }
+  });
+  
+  // Hero button for easy access
+  const heroVideoBtn = document.getElementById('btn-birthday-video-hero');
+  if (heroVideoBtn) {
+    heroVideoBtn.addEventListener('click', showVideoSection);
+  }
+  
+  // Video controls
+  playPauseBtn?.addEventListener('click', togglePlayPause);
+  playOverlay?.addEventListener('click', () => {
+    video.play();
+    overlay.style.display = 'none';
+    playPauseBtn.textContent = '⏸️ Pause';
+  });
+  
+  video.addEventListener('click', () => {
+    if (video.paused) {
+      togglePlayPause();
+    }
+  });
+  
+  prevBtn?.addEventListener('click', () => {
+    const prevIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+    loadVideo(prevIndex);
+  });
+  
+  nextBtn?.addEventListener('click', () => {
+    const nextIndex = (currentVideoIndex + 1) % videos.length;
+    loadVideo(nextIndex);
+  });
+  
+  // Volume control
+  volumeSlider?.addEventListener('input', (e) => {
+    const volume = e.target.value / 100;
+    video.volume = volume;
+    volumeValue.textContent = Math.round(volume * 100) + '%';
+  });
+  
+  // Fullscreen
+  fullscreenBtn?.addEventListener('click', () => {
+    if (video.requestFullscreen) {
+      video.requestFullscreen();
+    } else if (video.webkitRequestFullscreen) {
+      video.webkitRequestFullscreen();
+    } else if (video.mozRequestFullScreen) {
+      video.mozRequestFullScreen();
+    }
+  });
+  
+  // Progress bar
+  progressBar?.addEventListener('click', (e) => {
+    const rect = progressBar.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const percentage = clickX / rect.width;
+    video.currentTime = video.duration * percentage;
+  });
+  
+  // Video events
+  video.addEventListener('loadedmetadata', () => {
+    totalTimeSpan.textContent = formatTime(video.duration);
+    // Update playlist duration
+    const currentPlaylistItem = playlistItems[currentVideoIndex];
+    if (currentPlaylistItem) {
+      const durationEl = currentPlaylistItem.querySelector('.playlist-video-duration');
+      if (durationEl) {
+        durationEl.textContent = formatTime(video.duration);
+      }
+    }
+  });
+  
+  video.addEventListener('timeupdate', updateProgress);
+  
+  video.addEventListener('ended', () => {
+    playPauseBtn.textContent = '▶️ Play';
+    overlay.style.display = 'flex';
+    // Auto-play next video
+    const nextIndex = (currentVideoIndex + 1) % videos.length;
+    if (nextIndex !== 0) {
+      setTimeout(() => loadVideo(nextIndex), 1000);
+    }
+  });
+  
+  // Playlist items
+  playlistItems.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      loadVideo(index);
+    });
+  });
+  
+  // Video upload
+  uploadBtn?.addEventListener('click', () => {
+    uploadInput.click();
+  });
+  
+  uploadInput?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('video/')) {
+      const url = URL.createObjectURL(file);
+      const newVideo = {
+        src: url,
+        title: file.name.replace(/\.[^/.]+$/, ''),
+        description: 'Uploaded video'
+      };
+      videos.push(newVideo);
+      
+      // Add to playlist
+      const playlistContainer = document.getElementById('playlist-videos');
+      const newItem = document.createElement('div');
+      newItem.className = 'playlist-video-item';
+      newItem.dataset.video = url;
+      newItem.dataset.title = newVideo.title;
+      newItem.dataset.description = newVideo.description;
+      newItem.innerHTML = `
+        <div class="playlist-video-thumb">
+          <span class="playlist-video-icon">🎬</span>
+          <div class="playlist-video-duration">--:--</div>
+        </div>
+        <div class="playlist-video-info">
+          <h4>${newVideo.title}</h4>
+          <p>${newVideo.description}</p>
+        </div>
+      `;
+      newItem.addEventListener('click', () => {
+        loadVideo(videos.length - 1);
+      });
+      playlistContainer.appendChild(newItem);
+      
+      showNotification('✅ Video added to playlist!', 'success');
+    }
+  });
+  
+  // Initialize first video
+  if (videos.length > 0) {
+    loadVideo(0);
+  }
 }
 
 // Initialize all advanced animations
