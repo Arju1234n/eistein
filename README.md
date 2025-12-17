@@ -1,4 +1,4 @@
-# 🎉 Preeti's Birthday Celebration Website
+# 🎉 Eistein's Birthday Celebration Website
 
 A modern, interactive birthday website featuring 49+ unique experiences, games, and surprises!
 
@@ -57,10 +57,10 @@ git push -u origin main
 
 ## 📝 License
 
-Made with ❤️ for Preeti's special day!
+Made with ❤️ for Eistein's special day!
 
 ---
 
-**Birthday Girl**: Preeti  
+**Birthday Girl**: Eistein  
 **Date**: December 14th, 2025  
 **From**: Arjun

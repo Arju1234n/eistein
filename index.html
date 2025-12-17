@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive birthday celebration featuring 49+ unique experiences, games, and surprises!" />
-  <title>🎉 Preeti's Epic Birthday Celebration! 🎂</title>
+  <title>🎉 Eistein's Epic Birthday Celebration! 🎂</title>
   <!-- Google Fonts: Poppins for text, Pacifico for playful headings -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -13,78 +13,151 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Professional Intro Animation -->
+  <!-- Professional Birthday Intro -->
   <div id="intro-screen" class="intro-screen">
-    <!-- Animated Background Particles -->
+    <!-- Animated Particle Canvas -->
     <canvas id="intro-particles" class="intro-particles"></canvas>
     
-    <!-- Floating Elements -->
-    <div class="intro-floating-elements">
-      <div class="floating-emoji" style="--delay: 0s; --duration: 3s;">🎉</div>
-      <div class="floating-emoji" style="--delay: 0.5s; --duration: 3.5s;">🎈</div>
-      <div class="floating-emoji" style="--delay: 1s; --duration: 4s;">🎁</div>
-      <div class="floating-emoji" style="--delay: 1.5s; --duration: 3.2s;">✨</div>
-      <div class="floating-emoji" style="--delay: 2s; --duration: 3.8s;">🌟</div>
-      <div class="floating-emoji" style="--delay: 0.3s; --duration: 4.2s;">🎊</div>
-      <div class="floating-emoji" style="--delay: 0.8s; --duration: 3.6s;">💖</div>
-      <div class="floating-emoji" style="--delay: 1.2s; --duration: 4.1s;">🎵</div>
+    <!-- Matrix Rain Effect -->
+    <canvas id="matrix-rain" class="matrix-rain"></canvas>
+    
+    <!-- Morphing Gradient Background -->
+    <div class="intro-gradient-morph"></div>
+    
+    <!-- 3D Rotating Elements -->
+    <div class="intro-3d-scene">
+      <div class="rotate-3d" style="--angle: 0deg;">🎉</div>
+      <div class="rotate-3d" style="--angle: 60deg;">🎈</div>
+      <div class="rotate-3d" style="--angle: 120deg;">🎁</div>
+      <div class="rotate-3d" style="--angle: 180deg;">✨</div>
+      <div class="rotate-3d" style="--angle: 240deg;">🌟</div>
+      <div class="rotate-3d" style="--angle: 300deg;">🎊</div>
     </div>
     
-    <!-- Sparkle Effects -->
-    <div class="intro-sparkles">
-      <div class="sparkle" style="--x: 20%; --y: 30%; --delay: 0s;"></div>
-      <div class="sparkle" style="--x: 80%; --y: 20%; --delay: 0.3s;"></div>
-      <div class="sparkle" style="--x: 50%; --y: 70%; --delay: 0.6s;"></div>
-      <div class="sparkle" style="--x: 15%; --y: 80%; --delay: 0.9s;"></div>
-      <div class="sparkle" style="--x: 85%; --y: 60%; --delay: 1.2s;"></div>
-      <div class="sparkle" style="--x: 40%; --y: 15%; --delay: 1.5s;"></div>
+    <!-- Floating Light Orbs -->
+    <div class="intro-orbs">
+      <div class="light-orb" style="--x: 10%; --y: 20%; --size: 100px; --delay: 0s;"></div>
+      <div class="light-orb" style="--x: 85%; --y: 30%; --size: 80px; --delay: 0.5s;"></div>
+      <div class="light-orb" style="--x: 50%; --y: 70%; --size: 120px; --delay: 1s;"></div>
+      <div class="light-orb" style="--x: 25%; --y: 80%; --size: 90px; --delay: 1.5s;"></div>
+      <div class="light-orb" style="--x: 75%; --y: 15%; --size: 110px; --delay: 2s;"></div>
+      <div class="light-orb" style="--x: 40%; --y: 50%; --size: 95px; --delay: 2.5s;"></div>
+    </div>
+    
+    <!-- Glowing Rings -->
+    <div class="intro-rings">
+      <div class="glow-ring ring-1"></div>
+      <div class="glow-ring ring-2"></div>
+      <div class="glow-ring ring-3"></div>
+      <div class="glow-ring ring-4"></div>
+    </div>
+    
+    <!-- DNA Helix Animation -->
+    <div class="dna-helix">
+      <div class="dna-strand strand-1"></div>
+      <div class="dna-strand strand-2"></div>
+    </div>
+    
+    <!-- Floating Text Elements -->
+    <div class="floating-words">
+      <span class="float-word" style="--x: 15%; --y: 25%; --delay: 0s;">Celebrate</span>
+      <span class="float-word" style="--x: 80%; --y: 35%; --delay: 1s;">Joy</span>
+      <span class="float-word" style="--x: 20%; --y: 70%; --delay: 2s;">Special</span>
+      <span class="float-word" style="--x: 75%; --y: 65%; --delay: 3s;">Moments</span>
+      <span class="float-word" style="--x: 50%; --y: 20%; --delay: 4s;">Happiness</span>
     </div>
     
     <div class="intro-content">
+      <!-- Animated Logo with 3D Effect -->
       <div class="intro-logo">
-        <div class="intro-icon-wrapper">
-          <div class="intro-icon">🎂</div>
-          <div class="intro-icon-glow"></div>
-          <div class="intro-icon-ring"></div>
+        <div class="logo-3d-wrapper">
+          <div class="logo-face logo-front">
+            <div class="intro-icon">🎂</div>
+          </div>
+          <div class="logo-face logo-back">
+            <div class="intro-icon">🎉</div>
+          </div>
+          <div class="logo-face logo-left">
+            <div class="intro-icon">🎈</div>
+          </div>
+          <div class="logo-face logo-right">
+            <div class="intro-icon">🎁</div>
+          </div>
+          <div class="logo-glow-pulse"></div>
+          <div class="logo-ring-orbit">
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+          </div>
         </div>
       </div>
-      <h1 class="intro-title">
-        <span class="intro-title-line">
-          <span class="letter" style="--delay: 0.1s">H</span>
-          <span class="letter" style="--delay: 0.2s">a</span>
-          <span class="letter" style="--delay: 0.3s">p</span>
-          <span class="letter" style="--delay: 0.4s">p</span>
-          <span class="letter" style="--delay: 0.5s">y</span>
-        </span>
-        <span class="intro-title-line">
-          <span class="letter" style="--delay: 0.6s">B</span>
-          <span class="letter" style="--delay: 0.7s">i</span>
-          <span class="letter" style="--delay: 0.8s">r</span>
-          <span class="letter" style="--delay: 0.9s">t</span>
-          <span class="letter" style="--delay: 1.0s">h</span>
-          <span class="letter" style="--delay: 1.1s">d</span>
-          <span class="letter" style="--delay: 1.2s">a</span>
-          <span class="letter" style="--delay: 1.3s">y</span>
-        </span>
-        <span class="intro-title-name">
-          <span class="letter" style="--delay: 1.4s">P</span>
-          <span class="letter" style="--delay: 1.5s">r</span>
-          <span class="letter" style="--delay: 1.6s">e</span>
-          <span class="letter" style="--delay: 1.7s">e</span>
-          <span class="letter" style="--delay: 1.8s">t</span>
-          <span class="letter" style="--delay: 1.9s">i</span>
+      
+      <!-- Glitch Effect Title -->
+      <h1 class="intro-title-glitch">
+        <span class="glitch-text" data-text="Happy Birthday">
+          <span class="glitch-char" style="--i: 0">H</span>
+          <span class="glitch-char" style="--i: 1">a</span>
+          <span class="glitch-char" style="--i: 2">p</span>
+          <span class="glitch-char" style="--i: 3">p</span>
+          <span class="glitch-char" style="--i: 4">y</span>
+          <span class="glitch-space"> </span>
+          <span class="glitch-char" style="--i: 5">B</span>
+          <span class="glitch-char" style="--i: 6">i</span>
+          <span class="glitch-char" style="--i: 7">r</span>
+          <span class="glitch-char" style="--i: 8">t</span>
+          <span class="glitch-char" style="--i: 9">h</span>
+          <span class="glitch-char" style="--i: 10">d</span>
+          <span class="glitch-char" style="--i: 11">a</span>
+          <span class="glitch-char" style="--i: 12">y</span>
         </span>
       </h1>
-      <p class="intro-subtitle">
-        <span class="subtitle-word" style="--delay: 2.1s">A</span>
-        <span class="subtitle-word" style="--delay: 2.2s">Special</span>
-        <span class="subtitle-word" style="--delay: 2.3s">Celebration</span>
-        <span class="subtitle-word" style="--delay: 2.4s">Experience</span>
-      </p>
-      <div class="intro-loader">
-        <div class="loader-bar"></div>
-        <div class="loader-glow"></div>
+      
+      <!-- Name with Holographic Effect -->
+      <div class="intro-name-hologram">
+        <div class="hologram-layer layer-1">EISTEIN</div>
+        <div class="hologram-layer layer-2">EISTEIN</div>
+        <div class="hologram-layer layer-3">EISTEIN</div>
+        <div class="hologram-main">EISTEIN</div>
       </div>
+      
+      <!-- Animated Subtitle with Typewriter -->
+      <p class="intro-subtitle-pro">
+        <span class="typewriter-text">Prepare for an Unforgettable Celebration</span>
+        <span class="cursor-blink">|</span>
+      </p>
+      
+      <!-- Advanced Progress Bar -->
+      <div class="intro-loader-pro">
+        <div class="loader-track">
+          <div class="loader-fill"></div>
+          <div class="loader-shimmer"></div>
+        </div>
+        <div class="loader-particles">
+          <span class="particle" style="--delay: 0s;"></span>
+          <span class="particle" style="--delay: 0.2s;"></span>
+          <span class="particle" style="--delay: 0.4s;"></span>
+          <span class="particle" style="--delay: 0.6s;"></span>
+          <span class="particle" style="--delay: 0.8s;"></span>
+          <span class="particle" style="--delay: 1s;"></span>
+          <span class="particle" style="--delay: 1.2s;"></span>
+        </div>
+        <div class="loader-percentage">0%</div>
+        <div class="loader-status">Initializing celebration...</div>
+      </div>
+      
+      <!-- Countdown Timer -->
+      <div class="intro-countdown">
+        <span class="countdown-number" id="intro-timer">5</span>
+        <span class="countdown-label">seconds to magic</span>
+      </div>
+      
+      <!-- Skip Button -->
+      <button class="intro-skip-btn" onclick="document.getElementById('intro-screen').style.display='none'">
+        <span>Skip Intro</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8L10 0Z"/>
+        </svg>
+      </button>
     </div>
     
     <!-- Gradient Orbs -->
@@ -156,7 +229,7 @@
   <!-- Sticky Navbar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a class="brand" href="#hero">🎉 Preeti's Big Day</a>
+  <a class="brand" href="#hero">🎉 Eistein's Big Day</a>
       <nav class="nav-links">
         <a href="#hero">🏠 Home</a>
         <a href="#countdown">⏰ Countdown</a>
@@ -170,11 +243,11 @@
     <!-- Hero Section -->
     <section id="hero" class="section hero">
       <div class="container hero-inner">
-        <!-- Heading and subheading will be dynamically filled from script.js using FRIEND_NAME -->
-        <h1 id="hero-title" class="hero-title">[FRIEND_NAME]'s Birthday Experience! 🎂</h1>
-        <p id="hero-subtitle" class="hero-subtitle">December 14th, 2025 - Let's Celebrate!</p>
-        <!-- Short message from [YOUR_NAME] (also set via JS for easy editing) -->
-        <p id="hero-message" class="hero-message">From [YOUR_NAME] — An interactive celebration featuring 43+ unique experiences!</p>
+  <!-- Heading and subheading will be dynamically filled from script.js using FRIEND_NAME -->
+  <h1 id="hero-title" class="hero-title">Eistein's Birthday Experience! 🎂</h1>
+  <p id="hero-subtitle" class="hero-subtitle">December 17th, 2025 - A day worth celebrating!</p>
+  <!-- Short message from [YOUR_NAME] (also set via JS for easy editing) -->
+  <p id="hero-message" class="hero-message">From Arjun — This isn't just another birthday website. It's an interactive experience designed to celebrate YOU! Explore 43+ unique features, play games, discover surprises, and enjoy every moment. Let's make this birthday unforgettable! 🎊</p>
         <button id="celebrate-btn" class="btn-primary">Start Celebrating 🎉</button>
         <button id="fireworks-btn" class="btn-primary">🎆 Fireworks Show</button>
         <button id="btn-birthday-video-hero" class="btn-primary">🎬 Watch Birthday Videos</button>
@@ -251,49 +324,49 @@
         <!-- Top Left -->
         <div class="hero-image-item rotating glow-purple" style="top: 10%; left: 5%;">
           <div class="image-glow"></div>
-          <img src="image/p1.jpeg" alt="Birthday Memory" class="hero-img">
+          <img src="memories/m1.jpeg" alt="Birthday Memory" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Top Right -->
         <div class="hero-image-item floating glow-pink" style="top: 8%; right: 5%;">
           <div class="image-glow"></div>
-          <img src="image/p2.jpeg" alt="Celebration" class="hero-img">
+          <img src="memories/m2.jpeg" alt="Celebration" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Middle Left -->
         <div class="hero-image-item bouncing glow-blue" style="top: 45%; left: 3%;">
           <div class="image-glow"></div>
-          <img src="image/p3.jpeg" alt="Fun Times" class="hero-img">
+          <img src="memories/m3.jpeg" alt="Fun Times" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Middle Right -->
         <div class="hero-image-item pulsing glow-gold" style="top: 50%; right: 3%;">
           <div class="image-glow"></div>
-          <img src="image/p4.jpeg" alt="Joy" class="hero-img">
+          <img src="memories/m4.jpeg" alt="Joy" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Bottom Left -->
         <div class="hero-image-item rotating glow-green" style="bottom: 15%; left: 8%;">
           <div class="image-glow"></div>
-          <img src="image/p5.jpeg" alt="Memories" class="hero-img">
+          <img src="memories/m5.jpeg" alt="Memories" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Bottom Right -->
         <div class="hero-image-item floating glow-purple" style="bottom: 12%; right: 8%;">
           <div class="image-glow"></div>
-          <img src="image/p1.jpeg" alt="Love" class="hero-img">
+          <img src="memories/m1.jpeg" alt="Love" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Center Top -->
         <div class="hero-image-item bouncing glow-pink" style="top: 5%; left: 50%; transform: translateX(-50%);">
           <div class="image-glow"></div>
-          <img src="image/p5.jpeg" alt="Celebration" class="hero-img">
+          <img src="memories/m5.jpeg" alt="Celebration" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
         <!-- Center Bottom -->
         <div class="hero-image-item pulsing glow-gold" style="bottom: 5%; left: 50%; transform: translateX(-50%);">
           <div class="image-glow"></div>
-          <img src="image/p2.jpeg" alt="Party Time" class="hero-img">
+          <img src="memories/m2.jpeg" alt="Party Time" class="hero-img">
           <div class="sparkle-effect"></div>
         </div>
       </div>
@@ -304,14 +377,14 @@
       </svg>
     </div>
 
-    <!-- Preeti Spotlight Section -->
+  <!-- Eistein Spotlight Section -->
     <section id="spotlight" class="section spotlight reveal">
       <div class="container spotlight-wrapper">
         <div class="spotlight-content">
           <p class="eyebrow">✨ Curated Moments</p>
-          <h2 class="section-title">Preeti's Polaroid Spotlight</h2>
+          <h2 class="section-title">Eistein's Polaroid Spotlight</h2>
           <p class="spotlight-text">
-            Tap through a rotating collection of candid photos that show exactly why Preeti lights up every room.
+            Tap through a rotating collection of candid photos that show exactly why Eistein lights up every room.
             Each memory is paired with a mood and a tiny story—perfect for sharing during the celebration.
           </p>
           <ul class="spotlight-list">
@@ -332,11 +405,11 @@
         <div class="spotlight-visual">
           <div class="spotlight-frame">
             <div class="spotlight-overlay"></div>
-            <img id="spotlight-image" src="image/p1.jpeg" alt="Preeti Memory" />
+            <img id="spotlight-image" src="memories/m1.jpeg" alt="Eistein Memory" />
             <div class="spotlight-meta">
               <p id="spotlight-mood" class="spotlight-mood">Sunlit Glow</p>
               <h3 id="spotlight-title">Golden Hour Giggles</h3>
-              <p id="spotlight-description">Preeti hyping up the squad moments before the surprise began.</p>
+              <p id="spotlight-description">Eistein hyping up the squad moments before the surprise began.</p>
             </div>
           </div>
         </div>
@@ -346,7 +419,7 @@
     <!-- Countdown Section -->
     <section id="countdown" class="section countdown reveal">
       <div class="container">
-        <h2 class="section-title">Countdown to 14 December 2025</h2>
+        <h2 class="section-title">Countdown to 17 December 2025</h2>
         <div class="timer-grid" aria-label="Countdown Timer">
           <div class="timer-box">
             <span id="days" class="timer-number">0</span>
@@ -416,10 +489,10 @@
     <!-- About Section -->
     <section id="about" class="section about reveal">
       <div class="container">
-        <h2 class="section-title">Why You're Awesome</h2>
+  <h2 class="section-title">Why You're Awesome</h2>
         <p class="about-text">
           <!-- Edit this paragraph to describe your friend in your own words -->
-          Preeti brings genuine energy to every room she enters. Whether it's through infectious laughter, creative ideas, 
+          Eistein brings genuine energy to every room she enters. Whether it's through infectious laughter, creative ideas, 
           or just being an awesome friend who shows up when it matters - you make life better for everyone around you. 
           A true original who isn't afraid to chase dreams and help others do the same.
           Here's what makes you stand out:
@@ -443,10 +516,10 @@
         
         <!-- 3D Flip Gallery (Initially Hidden) -->
         <div class="flip-gallery" id="flip-gallery" style="display: none;">
-          <div class="flip-card" data-image="images/memory1.svg" data-caption="That time we laughed till it hurt">
+          <div class="flip-card" data-image="memories/m1.jpeg" data-caption="That time we laughed till it hurt">
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <div class="flip-photo" style="background-image: url('images/memory1.svg');"></div>
+                <div class="flip-photo" style="background-image: url('memories/m1.jpeg');"></div>
               </div>
               <div class="flip-card-back">
                 <p class="flip-caption">That time we laughed till it hurt</p>
@@ -454,10 +527,10 @@
               </div>
             </div>
           </div>
-          <div class="flip-card" data-image="images/memory2.svg" data-caption="A perfect sunset together">
+          <div class="flip-card" data-image="memories/m2.jpeg" data-caption="A perfect sunset together">
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <div class="flip-photo" style="background-image: url('images/memory2.svg');"></div>
+                <div class="flip-photo" style="background-image: url('memories/m2.jpeg');"></div>
               </div>
               <div class="flip-card-back">
                 <p class="flip-caption">A perfect sunset together</p>
@@ -465,10 +538,10 @@
               </div>
             </div>
           </div>
-          <div class="flip-card" data-image="images/memory3.svg" data-caption="Coffee and deep talks">
+          <div class="flip-card" data-image="memories/m3.jpeg" data-caption="Coffee and deep talks">
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <div class="flip-photo" style="background-image: url('images/memory3.svg');"></div>
+                <div class="flip-photo" style="background-image: url('memories/m3.jpeg');"></div>
               </div>
               <div class="flip-card-back">
                 <p class="flip-caption">Coffee and deep talks</p>
@@ -476,10 +549,10 @@
               </div>
             </div>
           </div>
-          <div class="flip-card" data-image="images/memory4.svg" data-caption="The epic road trip">
+          <div class="flip-card" data-image="memories/m4.jpeg" data-caption="The epic road trip">
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <div class="flip-photo" style="background-image: url('images/memory4.svg');"></div>
+                <div class="flip-photo" style="background-image: url('memories/m4.jpeg');"></div>
               </div>
               <div class="flip-card-back">
                 <p class="flip-caption">The epic road trip</p>
@@ -487,10 +560,10 @@
               </div>
             </div>
           </div>
-          <div class="flip-card" data-image="images/memory5.svg" data-caption="Birthday bash last year">
+          <div class="flip-card" data-image="memories/m5.jpeg" data-caption="Birthday bash last year">
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <div class="flip-photo" style="background-image: url('images/memory5.svg');"></div>
+                <div class="flip-photo" style="background-image: url('memories/m5.jpeg');"></div>
               </div>
               <div class="flip-card-back">
                 <p class="flip-caption">Birthday bash last year</p>
@@ -741,7 +814,7 @@
             
             <div class="card-inside" style="display: none;">
               <div class="card-message">
-                <h4>Dear Preeti,</h4>
+                <h4>Dear Eistein,</h4>
                 <p>
                   On this special day, I want you to know how much you mean to me. 
                   Your kindness, laughter, and friendship have made life so much brighter. 
@@ -1020,7 +1093,7 @@
             <div class="karaoke-lyrics" id="karaoke-lyrics">
               <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
               <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
-              <div class="lyric-line">🎵 Happy Birthday Dear Preeti 🎵</div>
+              <div class="lyric-line">🎵 Happy Birthday Dear Eistein 🎵</div>
               <div class="lyric-line">🎵 Happy Birthday to You 🎵</div>
             </div>
           </div>
@@ -1109,49 +1182,49 @@
               <!-- Top Left Cluster -->
               <div class="party-image-item rotating glow-purple" style="top: 8%; left: 8%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Birthday Memory" class="magic-img">
+                <img src="memories/m1.jpeg" alt="Birthday Memory" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Top Right Cluster -->
               <div class="party-image-item floating glow-pink" style="top: 12%; right: 8%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Celebration" class="magic-img">
+                <img src="memories/m2.jpeg" alt="Celebration" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Middle Left -->
               <div class="party-image-item bouncing glow-blue" style="top: 40%; left: 5%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Fun Times" class="magic-img">
+                <img src="memories/m3.jpeg" alt="Fun Times" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Middle Right -->
               <div class="party-image-item pulsing glow-gold" style="top: 45%; right: 5%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Joy" class="magic-img">
+                <img src="memories/m4.jpeg" alt="Joy" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Bottom Left -->
               <div class="party-image-item rotating glow-green" style="bottom: 12%; left: 12%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Memories" class="magic-img">
+                <img src="memories/m5.jpeg" alt="Memories" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Bottom Right -->
               <div class="party-image-item floating glow-purple" style="bottom: 8%; right: 12%;">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Love" class="magic-img">
+                <img src="memories/m1.jpeg" alt="Love" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
               <!-- Center Top -->
               <div class="party-image-item bouncing glow-pink" style="top: 5%; left: 50%; transform: translateX(-50%);">
                 <div class="image-glow"></div>
-                <img src="image/WhatsApp Image 2025-11-30 at 15.36.42.jpeg" alt="Celebration" class="magic-img">
+                <img src="memories/m2.jpeg" alt="Celebration" class="magic-img">
                 <div class="sparkle-effect"></div>
               </div>
               
@@ -1179,7 +1252,7 @@
             <div class="music-player">
               <div class="music-album">
                 <div class="album-art">
-                  <img src="images/memory5.svg" alt="Album" class="album-image spinning">
+                  <img src="memories/m5.jpeg" alt="Album" class="album-image spinning">
                   <div class="album-overlay">�</div>
                 </div>
                 <div class="music-info">
@@ -1901,14 +1974,14 @@
     <!-- Birthday Video Section -->
     <section id="birthday-video" class="section reveal" style="display: none;">
       <div class="container">
-        <h2 class="section-title">🎬 Birthday Celebration Video</h2>
+        <h2 class="section-title">🎬 Birthday Celebration Videos</h2>
         <p class="section-description">Watch special birthday moments and memories!</p>
         
         <div class="video-container-wrapper">
           <div class="video-player-container">
             <div class="video-wrapper">
               <video id="birthday-video-player" class="birthday-video-player" controls preload="metadata" poster="">
-                <source src="" type="video/mp4">
+                <source src="video/v1.mp4" type="video/mp4">
                 Your browser does not support the video tag.
               </video>
               <div class="video-overlay" id="video-overlay">
@@ -1917,8 +1990,8 @@
             </div>
             
             <div class="video-info">
-              <h3 class="video-title" id="video-title">Select a video to play</h3>
-              <p class="video-description" id="video-description">Choose from the playlist below</p>
+              <h3 class="video-title" id="video-title">Birthday Video 1</h3>
+              <p class="video-description" id="video-description">Special birthday moment</p>
             </div>
             
             <div class="video-controls">
@@ -1938,33 +2011,153 @@
                 <div class="video-progress-fill" id="video-progress-fill"></div>
                 <div class="video-progress-handle" id="video-progress-handle"></div>
               </div>
-              <div class="video-time">
-                <span id="video-current-time">0:00</span> / <span id="video-total-time">0:00</span>
+              <div class="video-time-display">
+                <span id="video-current-time">0:00</span>
+                <span>/</span>
+                <span id="video-duration">0:00</span>
               </div>
             </div>
           </div>
           
+          <!-- Video Playlist -->
           <div class="video-playlist">
-            <h3 class="playlist-title">📋 Video Playlist</h3>
-            <div class="playlist-videos" id="playlist-videos">
-              <div class="playlist-video-item active" data-video="video/WhatsApp Video 2025-12-06 at 22.54.36.mp4" data-title="Birthday Celebration Video 1" data-description="Special moments from the celebration">
-                <div class="playlist-video-thumb">
-                  <span class="playlist-video-icon">🎬</span>
-                  <div class="playlist-video-duration">--:--</div>
+            <h3 class="playlist-title">📹 Video Playlist (11 Videos)</h3>
+            <div class="playlist-items">
+              <div class="playlist-item active" data-video="video/v1.mp4" data-title="Birthday Video 1" data-description="Special birthday moment">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">1</span>
+                  <span class="play-icon">▶️</span>
                 </div>
-                <div class="playlist-video-info">
-                  <h4>Birthday Celebration Video 1</h4>
-                  <p>Special moments from the celebration</p>
+                <div class="playlist-info">
+                  <h4>Birthday Video 1</h4>
+                  <p>Special moment</p>
                 </div>
               </div>
-              <div class="playlist-video-item" data-video="video/WhatsApp Video 2025-12-06 at 22.54.37.mp4" data-title="Birthday Celebration Video 2" data-description="More amazing birthday memories">
-                <div class="playlist-video-thumb">
-                  <span class="playlist-video-icon">🎬</span>
-                  <div class="playlist-video-duration">--:--</div>
+              
+              <div class="playlist-item" data-video="video/v2.mp4" data-title="Birthday Video 2" data-description="Celebration time">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">2</span>
+                  <span class="play-icon">▶️</span>
                 </div>
-                <div class="playlist-video-info">
-                  <h4>Birthday Celebration Video 2</h4>
-                  <p>More amazing birthday memories</p>
+                <div class="playlist-info">
+                  <h4>Birthday Video 2</h4>
+                  <p>Celebration time</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v3.mp4" data-title="Birthday Video 3" data-description="Fun moments">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">3</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 3</h4>
+                  <p>Fun moments</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v4.mp4" data-title="Birthday Video 4" data-description="Happy memories">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">4</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 4</h4>
+                  <p>Happy memories</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v5.mp4" data-title="Birthday Video 5" data-description="Special celebration">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">5</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 5</h4>
+                  <p>Special celebration</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v6.mp4" data-title="Birthday Video 6" data-description="Joyful times">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">6</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 6</h4>
+                  <p>Joyful times</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v7.mp4" data-title="Birthday Video 7" data-description="Amazing moments">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">7</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 7</h4>
+                  <p>Amazing moments</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v8.mp4" data-title="Birthday Video 8" data-description="Wonderful memories">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">8</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 8</h4>
+                  <p>Wonderful memories</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/v9.mp4" data-title="Birthday Video 9" data-description="Beautiful celebration">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">9</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>Birthday Video 9</h4>
+                  <p>Beautiful celebration</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/WhatsApp Video 2025-12-06 at 22.54.36.mp4" data-title="WhatsApp Video 1" data-description="Birthday wishes">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">10</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>WhatsApp Video 1</h4>
+                  <p>Birthday wishes</p>
+                </div>
+              </div>
+              
+              <div class="playlist-item" data-video="video/WhatsApp Video 2025-12-06 at 22.54.37.mp4" data-title="WhatsApp Video 2" data-description="Special message">
+                <div class="playlist-thumbnail">
+                  <span class="playlist-number">11</span>
+                  <span class="play-icon">▶️</span>
+                </div>
+                <div class="playlist-info">
+                  <h4>WhatsApp Video 2</h4>
+                  <p>Special message</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+            <span class="intro-title-name">
+              <span class="letter" style="--delay: 1.4s">E</span>
+              <span class="letter" style="--delay: 1.5s">i</span>
+              <span class="letter" style="--delay: 1.6s">s</span>
+              <span class="letter" style="--delay: 1.7s">t</span>
+              <span class="letter" style="--delay: 1.8s">e</span>
+              <span class="letter" style="--delay: 1.9s">i</span>
+              <span class="letter" style="--delay: 2.0s">n</span>
+            </span>
+          </h1>
                 </div>
               </div>
             </div>
@@ -2102,9 +2295,9 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <small id="footer-text">Made with ❤️ for <strong>Preeti</strong> • <span id="year">2025</span></small>
+  <small id="footer-text">Made with ❤️ for <strong>Eistein</strong> • <span id="year">2025</span></small>
       <br>
-      <small><a href="https://arju1234n.github.io/Arjun-portfollio/" target="_blank" rel="noopener noreferrer" class="footer-link">Arjun by Preeti</a></small>
+  <small><a href="https://arju1234n.github.io/Arjun-portfollio/" target="_blank" rel="noopener noreferrer" class="footer-link">Arjun by Eistein</a></small>
     </div>
   </footer>
 

@@ -2,37 +2,37 @@
 // Handles dynamic content, countdown, animations, and interactive features
 
 // ====== Personalization Variables ======
-const FRIEND_NAME = 'Preeti';
+const FRIEND_NAME = 'Eistein';
 const YOUR_NAME = 'Arjun';
 const CELEBRATION_THEME = 'Epic Birthday Extravaganza'; // Customize this!
 
 const photoSpotlightMemories = [
   {
-    src: 'image/p1.jpeg',
+    src: 'memories/m1.jpeg',
     title: 'Golden Hour Giggles',
-    description: 'Preeti hyping up the squad moments before the surprise began.',
+  description: 'Eistein hyping up the squad moments before the surprise began.',
     mood: 'Sunlit Glow'
   },
   {
-    src: 'image/p2.jpeg',
+    src: 'memories/m2.jpeg',
     title: 'Street Chic',
     description: 'City lights, bold fits, and that unstoppable confidence.',
     mood: 'City Nights'
   },
   {
-    src: 'image/p3.jpeg',
+    src: 'memories/m3.jpeg',
     title: 'Dance Floor Royalty',
     description: 'Caught mid-twirl while convincing everyone to join the dance battle.',
     mood: 'Neon Pulse'
   },
   {
-    src: 'image/p4.jpeg',
+    src: 'memories/m4.jpeg',
     title: 'Calm & Cozy',
     description: 'Soft smiles, hot cocoa, and the calm before the party takes off.',
     mood: 'Dreamy Pastels'
   },
   {
-    src: 'image/p5.jpeg',
+    src: 'memories/m5.jpeg',
     title: 'Special Moment',
     description: 'Another beautiful memory captured in time, celebrating life and friendship.',
     mood: 'Pure Joy'
@@ -41,7 +41,7 @@ const photoSpotlightMemories = [
 
 // ====== Get Birthday Date ======
 function getNextBirthdayDate() {
-  return new Date(2025, 11, 14, 0, 0, 0);
+  return new Date(2025, 11, 17, 0, 0, 0); // December 17, 2025
 }
 
 // ====== Fill Dynamic Text ======
@@ -54,7 +54,7 @@ function fillDynamicText() {
   const footerText = document.getElementById('footer-text');
 
   if (title) title.textContent = `🎉 ${FRIEND_NAME}'s ${CELEBRATION_THEME}! 🎂`;
-  if (subtitle) subtitle.textContent = `December 14th, 2025 - A day worth celebrating!`;
+  if (subtitle) subtitle.textContent = `December 17th, 2025 - A day worth celebrating!`;
   if (msg) msg.textContent = `From ${YOUR_NAME} — This isn't just another birthday website. It's an interactive experience designed to celebrate YOU! Explore 43+ unique features, play games, discover surprises, and enjoy every moment. Let's make this birthday unforgettable! 🎊`;
   if (countdownNote) countdownNote.textContent = `Your special day is coming up, ${FRIEND_NAME}! The countdown is on! ⏰`;
   if (specialMsg) specialMsg.textContent = `Hey ${FRIEND_NAME}! 🎉 Another year, another adventure! You bring energy, laughter, and awesomeness everywhere you go. This year is YOUR year to shine even brighter. Keep being the incredible person you are, chase those dreams, and know that you've got friends who've got your back. Here's to new experiences, epic memories, and all the good things coming your way! Cheers to you! 🎂✨ — ${YOUR_NAME}`;
@@ -66,7 +66,7 @@ function fillDynamicText() {
   const footer = document.querySelector('.footer .container');
   if (footer && !footer.querySelector('.footer-portfolio-link')) {
     const portfolioLink = document.createElement('small');
-    portfolioLink.innerHTML = `<br><a href="https://arju1234n.github.io/Arjun-portfollio/" target="_blank" rel="noopener noreferrer" class="footer-link">Arjun by Preeti</a>`;
+  portfolioLink.innerHTML = `<br><a href="https://arju1234n.github.io/Arjun-portfollio/" target="_blank" rel="noopener noreferrer" class="footer-link">Arjun by Eistein</a>`;
     footer.appendChild(portfolioLink);
   }
 }
@@ -414,10 +414,11 @@ function initSpotlightShortcut() {
   });
 }
 
-// ====== Attractive Intro Screen ======
+// ====== Professional Unique Intro Screen ======
 function initIntroScreen() {
   const introScreen = document.getElementById('intro-screen');
   const particleCanvas = document.getElementById('intro-particles');
+  const matrixCanvas = document.getElementById('matrix-rain');
   const body = document.body;
   
   if (!introScreen) return;
@@ -425,39 +426,163 @@ function initIntroScreen() {
   // Add active class to body
   body.classList.add('intro-active');
   
-  // Create particle animation on canvas
+  // Countdown timer
+  const timerEl = document.getElementById('intro-timer');
+  if (timerEl) {
+    let timeLeft = 5;
+    const timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+      }
+    }, 1000);
+  }
+  
+  // Animate percentage counter
+  const percentageEl = document.querySelector('.loader-percentage');
+  const statusEl = document.querySelector('.loader-status');
+  const statusMessages = [
+    'Initializing celebration...',
+    'Loading confetti...',
+    'Preparing balloons...',
+    'Warming up fireworks...',
+    'Almost ready...',
+    'Let\'s celebrate! 🎉'
+  ];
+  
+  if (percentageEl) {
+    let percent = 0;
+    let messageIndex = 0;
+    const percentInterval = setInterval(() => {
+      percent += 1;
+      percentageEl.textContent = percent + '%';
+      
+      // Update status message every 20%
+      if (percent % 20 === 0 && statusEl && messageIndex < statusMessages.length) {
+        statusEl.textContent = statusMessages[messageIndex];
+        messageIndex++;
+      }
+      
+      if (percent >= 100) {
+        clearInterval(percentInterval);
+        if (statusEl) {
+          statusEl.textContent = statusMessages[statusMessages.length - 1];
+        }
+      }
+    }, 50); // 5 seconds total (50ms * 100 = 5000ms)
+  }
+  
+  // Matrix Rain Effect
+  if (matrixCanvas) {
+    const mCtx = matrixCanvas.getContext('2d');
+    matrixCanvas.width = window.innerWidth;
+    matrixCanvas.height = window.innerHeight;
+    
+    const fontSize = 14;
+    const columns = Math.floor(matrixCanvas.width / fontSize);
+    const drops = Array(columns).fill(1);
+    const chars = '🎉🎈🎁✨🌟🎊💖🎂';
+    
+    function drawMatrix() {
+      mCtx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      
+      mCtx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      mCtx.font = fontSize + 'px monospace';
+      
+      for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        mCtx.fillText(char, i * fontSize, drops[i] * fontSize);
+        
+        if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    
+    const matrixInterval = setInterval(drawMatrix, 50);
+    
+    // Stop matrix after 5 seconds
+    setTimeout(() => clearInterval(matrixInterval), 5000);
+  }
+  
+  // Create advanced particle animation on canvas
   if (particleCanvas) {
     const ctx = particleCanvas.getContext('2d');
     particleCanvas.width = window.innerWidth;
     particleCanvas.height = window.innerHeight;
     
     const particles = [];
-    const particleCount = 50;
+    const particleCount = 100;
     
+    // Create particles with connections
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * particleCanvas.width,
         y: Math.random() * particleCanvas.height,
-        radius: Math.random() * 3 + 1,
-        speedX: (Math.random() - 0.5) * 0.5,
-        speedY: (Math.random() - 0.5) * 0.5,
-        opacity: Math.random() * 0.5 + 0.3
+        radius: Math.random() * 2.5 + 0.5,
+        speedX: (Math.random() - 0.5) * 1.5,
+        speedY: (Math.random() - 0.5) * 1.5,
+        opacity: Math.random() * 0.6 + 0.2,
+        hue: Math.random() * 60 + 200 // Blue-purple range
       });
     }
     
     function animateParticles() {
       ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
       
+      // Draw connections
+      particles.forEach((p1, i) => {
+        particles.slice(i + 1).forEach(p2 => {
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `hsla(${p1.hue}, 80%, 65%, ${0.3 * (1 - distance / 150)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        });
+      });
+      
+      // Draw and update particles
       particles.forEach(particle => {
         particle.x += particle.speedX;
         particle.y += particle.speedY;
         
-        if (particle.x < 0 || particle.x > particleCanvas.width) particle.speedX *= -1;
-        if (particle.y < 0 || particle.y > particleCanvas.height) particle.speedY *= -1;
+        // Bounce off edges with smooth transition
+        if (particle.x < 0 || particle.x > particleCanvas.width) {
+          particle.speedX *= -1;
+          particle.x = Math.max(0, Math.min(particleCanvas.width, particle.x));
+        }
+        if (particle.y < 0 || particle.y > particleCanvas.height) {
+          particle.speedY *= -1;
+          particle.y = Math.max(0, Math.min(particleCanvas.height, particle.y));
+        }
         
+        // Draw particle with glow
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
+        const gradient = ctx.createRadialGradient(
+          particle.x, particle.y, 0,
+          particle.x, particle.y, particle.radius * 4
+        );
+        gradient.addColorStop(0, `hsla(${particle.hue}, 80%, 75%, ${particle.opacity})`);
+        gradient.addColorStop(0.5, `hsla(${particle.hue}, 80%, 65%, ${particle.opacity * 0.5})`);
+        gradient.addColorStop(1, 'transparent');
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        
+        // Draw bright core
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.radius * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${particle.hue}, 100%, 90%, ${particle.opacity})`;
         ctx.fill();
       });
       
@@ -470,42 +595,43 @@ function initIntroScreen() {
     window.addEventListener('resize', () => {
       particleCanvas.width = window.innerWidth;
       particleCanvas.height = window.innerHeight;
+      if (matrixCanvas) {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+      }
     });
   }
   
   // Remove intro screen after animation
   setTimeout(() => {
-    introScreen.style.display = 'none';
-    body.classList.remove('intro-active');
+    introScreen.style.transition = 'opacity 1s ease-out';
+    introScreen.style.opacity = '0';
+    
+    setTimeout(() => {
+      introScreen.style.display = 'none';
+      body.classList.remove('intro-active');
+    }, 1000);
     
     // Fade in main content
     const main = document.querySelector('main');
     const navbar = document.querySelector('.navbar');
     if (main) {
       main.style.opacity = '0';
-      main.style.transition = 'opacity 0.8s ease-in-out';
+      main.style.transition = 'opacity 1.2s ease-in-out';
       setTimeout(() => {
         main.style.opacity = '1';
-      }, 100);
+      }, 600);
     }
     if (navbar) {
       navbar.style.opacity = '0';
-      navbar.style.transition = 'opacity 0.8s ease-in-out';
+      navbar.style.transition = 'opacity 1.2s ease-in-out';
       setTimeout(() => {
         navbar.style.opacity = '1';
-      }, 100);
+      }, 600);
     }
-  }, 4200); // 3.5s animation + 0.7s buffer
+  }, 5000); // Show for 5 seconds
   
-  // Allow click to skip intro
-  introScreen.addEventListener('click', () => {
-    introScreen.style.display = 'none';
-    body.classList.remove('intro-active');
-    const main = document.querySelector('main');
-    const navbar = document.querySelector('.navbar');
-    if (main) main.style.opacity = '1';
-    if (navbar) navbar.style.opacity = '1';
-  });
+  // Skip button functionality (already in HTML)
 }
 
 // ====== Main Initialization ======
@@ -1105,17 +1231,17 @@ function initTrivia() {
 
   const questions = [
     {
-      question: "What's Preeti's favorite way to celebrate?",
+      question: "What's Eistein's favorite way to celebrate?",
       options: ["Dancing all night", "Cozy movie marathon", "Adventure outdoors", "Dinner with friends"],
       correct: 0
     },
     {
-      question: "What makes Preeti laugh the most?",
+      question: "What makes Eistein laugh the most?",
       options: ["Puns and wordplay", "Funny videos", "Inside jokes", "All of the above"],
       correct: 3
     },
     {
-      question: "Preeti's dream birthday gift would be:",
+      question: "Eistein's dream birthday gift would be:",
       options: ["A surprise party", "A heartfelt letter", "An adventure trip", "All of the above"],
       correct: 3
     },
@@ -1125,7 +1251,7 @@ function initTrivia() {
       correct: 2
     },
     {
-      question: "What's Preeti's superpower?",
+      question: "What's Eistein's superpower?",
       options: ["Making everyone smile", "Being incredibly kind", "Spreading positivity", "All of the above"],
       correct: 3
     }
@@ -1198,7 +1324,7 @@ function initTrivia() {
     optionsContainer.innerHTML = '';
     
     const message = score === questions.length 
-      ? "Perfect! You know Preeti so well! 💯" 
+      ? "Perfect! You know Eistein so well! 💯" 
       : score >= questions.length / 2 
       ? "Great job! You're an awesome friend! 🌟"
       : "Not bad! There's always more to learn about each other! 💙";
@@ -6580,8 +6706,8 @@ function initRealMusicPlayer() {
   const totalTimeDisplay = document.getElementById('total-time');
   
   // Update album image to use your photo
-  if (albumImage && !albumImage.src.includes('p1')) {
-    albumImage.src = 'image/p1.jpeg';
+  if (albumImage && !albumImage.src.includes('m1')) {
+    albumImage.src = 'memories/m1.jpeg';
     albumImage.alt = 'Birthday Album Cover';
   }
   
@@ -8106,11 +8232,11 @@ function initGlowingPathTracer() {
 
 // All available images
 const allImages = [
-  'image/p1.jpeg',
-  'image/p2.jpeg',
-  'image/p3.jpeg',
-  'image/p4.jpeg',
-  'image/p5.jpeg'
+  'memories/m1.jpeg',
+  'memories/m2.jpeg',
+  'memories/m3.jpeg',
+  'memories/m4.jpeg',
+  'memories/m5.jpeg'
 ];
 
 // Image Slideshow Carousel
@@ -8865,12 +8991,10 @@ function initBirthdayVideo() {
   const progressFill = document.getElementById('video-progress-fill');
   const progressHandle = document.getElementById('video-progress-handle');
   const currentTimeSpan = document.getElementById('video-current-time');
-  const totalTimeSpan = document.getElementById('video-total-time');
+  const totalTimeSpan = document.getElementById('video-duration');
   const videoTitle = document.getElementById('video-title');
   const videoDescription = document.getElementById('video-description');
-  const playlistItems = document.querySelectorAll('.playlist-video-item');
-  const uploadBtn = document.getElementById('video-upload-btn');
-  const uploadInput = document.getElementById('video-upload-input');
+  const playlistItems = document.querySelectorAll('.playlist-item');
   
   if (!section || !btn || !video) return;
   
@@ -9004,14 +9128,8 @@ function initBirthdayVideo() {
   
   // Video events
   video.addEventListener('loadedmetadata', () => {
-    totalTimeSpan.textContent = formatTime(video.duration);
-    // Update playlist duration
-    const currentPlaylistItem = playlistItems[currentVideoIndex];
-    if (currentPlaylistItem) {
-      const durationEl = currentPlaylistItem.querySelector('.playlist-video-duration');
-      if (durationEl) {
-        durationEl.textContent = formatTime(video.duration);
-      }
+    if (totalTimeSpan) {
+      totalTimeSpan.textContent = formatTime(video.duration);
     }
   });
   
@@ -9031,49 +9149,9 @@ function initBirthdayVideo() {
   playlistItems.forEach((item, index) => {
     item.addEventListener('click', () => {
       loadVideo(index);
+      video.play();
+      playPauseBtn.textContent = '⏸️ Pause';
     });
-  });
-  
-  // Video upload
-  uploadBtn?.addEventListener('click', () => {
-    uploadInput.click();
-  });
-  
-  uploadInput?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file && file.type.startsWith('video/')) {
-      const url = URL.createObjectURL(file);
-      const newVideo = {
-        src: url,
-        title: file.name.replace(/\.[^/.]+$/, ''),
-        description: 'Uploaded video'
-      };
-      videos.push(newVideo);
-      
-      // Add to playlist
-      const playlistContainer = document.getElementById('playlist-videos');
-      const newItem = document.createElement('div');
-      newItem.className = 'playlist-video-item';
-      newItem.dataset.video = url;
-      newItem.dataset.title = newVideo.title;
-      newItem.dataset.description = newVideo.description;
-      newItem.innerHTML = `
-        <div class="playlist-video-thumb">
-          <span class="playlist-video-icon">🎬</span>
-          <div class="playlist-video-duration">--:--</div>
-        </div>
-        <div class="playlist-video-info">
-          <h4>${newVideo.title}</h4>
-          <p>${newVideo.description}</p>
-        </div>
-      `;
-      newItem.addEventListener('click', () => {
-        loadVideo(videos.length - 1);
-      });
-      playlistContainer.appendChild(newItem);
-      
-      showNotification('✅ Video added to playlist!', 'success');
-    }
   });
   
   // Initialize first video
@@ -9091,5 +9169,318 @@ document.addEventListener('DOMContentLoaded', () => {
     initLiquidBubbles();
     initGlowingPathTracer();
   }, 2000);
+});
+
+// ========================================
+// MODERN PARTY ANIMATION FEATURES
+// ========================================
+
+// Confetti Explosion Burst
+function createConfettiExplosion(x, y) {
+  const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4facfe', '#667eea', '#f093fb'];
+  const confettiCount = 50;
+  
+  for (let i = 0; i < confettiCount; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti-piece';
+    confetti.style.left = x + 'px';
+    confetti.style.top = y + 'px';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+    confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
+// Trigger confetti on clicks
+document.addEventListener('click', (e) => {
+  if (Math.random() > 0.7) { // 30% chance
+    createConfettiExplosion(e.clientX, e.clientY);
+  }
+});
+
+// Auto-animate elements on scroll
+function initScrollAnimations() {
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+  
+  // Add animation classes to cards and sections
+  document.querySelectorAll('.card, section').forEach((el, index) => {
+    el.classList.add('animate-on-scroll');
+    if (index % 3 === 0) el.classList.add('slide-in-left');
+    else if (index % 3 === 1) el.classList.add('slide-in-right');
+    else el.classList.add('bounce-in');
+    
+    observer.observe(el);
+  });
+}
+
+// Enhanced Party Mode Toggle
+let partyModeActive = false;
+function toggleSuperPartyMode() {
+  partyModeActive = !partyModeActive;
+  
+  if (partyModeActive) {
+    // Add party classes to elements
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.add('party-mode');
+    });
+    
+    document.querySelectorAll('h1, h2').forEach(heading => {
+      heading.classList.add('shimmer-text');
+    });
+    
+    // Start continuous confetti
+    const confettiInterval = setInterval(() => {
+      if (!partyModeActive) {
+        clearInterval(confettiInterval);
+        return;
+      }
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.3;
+      createConfettiExplosion(x, y);
+    }, 1000);
+    
+    // Celebrate button
+    const btn = document.querySelector('[onclick*="toggleDiscoMode"]');
+    if (btn) btn.textContent = '🎊 Party Mode ON! 🎊';
+  } else {
+    // Remove party classes
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.remove('party-mode');
+    });
+    
+    document.querySelectorAll('h1, h2').forEach(heading => {
+      heading.classList.remove('shimmer-text');
+    });
+    
+    const btn = document.querySelector('[onclick*="toggleDiscoMode"]');
+    if (btn) btn.textContent = '🪩 Disco Mode';
+  }
+}
+
+// Firework burst particles
+function createFireworkBurst(x, y) {
+  const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4facfe', '#667eea', '#f093fb'];
+  const particleCount = 30;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'firework-particle';
+    
+    const angle = (Math.PI * 2 * i) / particleCount;
+    const velocity = Math.random() * 100 + 50;
+    const xMove = Math.cos(angle) * velocity;
+    const yMove = Math.sin(angle) * velocity;
+    
+    particle.style.left = x + 'px';
+    particle.style.top = y + 'px';
+    particle.style.setProperty('--x', xMove + 'px');
+    particle.style.setProperty('--y', yMove + 'px');
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    
+    document.body.appendChild(particle);
+    
+    setTimeout(() => particle.remove(), 1000);
+  }
+}
+
+// Add celebration effects to specific elements
+function celebrateElement(element) {
+  element.classList.add('celebrate');
+  
+  setTimeout(() => {
+    element.classList.remove('celebrate');
+  }, 3000);
+}
+
+// Floating hearts animation
+function createFloatingHeart(x, y) {
+  const heart = document.createElement('div');
+  heart.textContent = '💖';
+  heart.style.position = 'fixed';
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+  heart.style.fontSize = '24px';
+  heart.style.pointerEvents = 'none';
+  heart.style.zIndex = '9999';
+  heart.classList.add('float-up', 'heartbeat');
+  
+  document.body.appendChild(heart);
+  
+  setTimeout(() => heart.remove(), 2000);
+}
+
+// Sparkle trail on mouse move
+let sparkleTimeout;
+document.addEventListener('mousemove', (e) => {
+  clearTimeout(sparkleTimeout);
+  sparkleTimeout = setTimeout(() => {
+    if (Math.random() > 0.9) { // 10% chance
+      const sparkle = document.createElement('div');
+      sparkle.textContent = '✨';
+      sparkle.style.position = 'fixed';
+      sparkle.style.left = e.clientX + 'px';
+      sparkle.style.top = e.clientY + 'px';
+      sparkle.style.pointerEvents = 'none';
+      sparkle.style.zIndex = '9999';
+      sparkle.classList.add('spin-fade');
+      
+      document.body.appendChild(sparkle);
+      
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+  }, 50);
+});
+
+// Rainbow text effect
+function makeRainbowText(element) {
+  const text = element.textContent;
+  const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4facfe', '#667eea', '#f093fb'];
+  
+  element.innerHTML = '';
+  
+  [...text].forEach((char, index) => {
+    const span = document.createElement('span');
+    span.textContent = char;
+    span.style.color = colors[index % colors.length];
+    span.style.display = 'inline-block';
+    span.classList.add('rotating-star');
+    span.style.animationDelay = (index * 0.1) + 's';
+    element.appendChild(span);
+  });
+}
+
+// Birthday balloon release
+function releaseBalloons() {
+  const balloonEmojis = ['🎈', '🎈', '🎈', '🎈', '🎈'];
+  const count = 15;
+  
+  for (let i = 0; i < count; i++) {
+    const balloon = document.createElement('div');
+    balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+    balloon.style.position = 'fixed';
+    balloon.style.left = (Math.random() * window.innerWidth) + 'px';
+    balloon.style.bottom = '-50px';
+    balloon.style.fontSize = '32px';
+    balloon.style.pointerEvents = 'none';
+    balloon.style.zIndex = '9998';
+    balloon.classList.add('balloon-float');
+    balloon.style.animationDelay = (Math.random() * 2) + 's';
+    
+    // Animate upwards
+    balloon.animate([
+      { transform: 'translateY(0)', opacity: 1 },
+      { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+    ], {
+      duration: 5000 + Math.random() * 3000,
+      easing: 'ease-out'
+    }).onfinish = () => balloon.remove();
+    
+    document.body.appendChild(balloon);
+  }
+}
+
+// Cake animation with candles
+function lightBirthdayCake() {
+  const cakeSection = document.querySelector('.hero-inner');
+  if (!cakeSection) return;
+  
+  const cake = document.createElement('div');
+  cake.innerHTML = '🎂';
+  cake.style.fontSize = '100px';
+  cake.style.position = 'fixed';
+  cake.style.left = '50%';
+  cake.style.top = '50%';
+  cake.style.transform = 'translate(-50%, -50%)';
+  cake.style.zIndex = '10000';
+  cake.classList.add('bounce-in', 'zoom-pulse');
+  
+  document.body.appendChild(cake);
+  
+  // Add candles effect
+  setTimeout(() => {
+    createFireworkBurst(window.innerWidth / 2, window.innerHeight / 2);
+    createConfettiExplosion(window.innerWidth / 2, window.innerHeight / 2);
+  }, 1000);
+  
+  setTimeout(() => {
+    cake.classList.add('spin-fade');
+    setTimeout(() => cake.remove(), 1000);
+  }, 3000);
+}
+
+// Auto-celebrate when countdown reaches zero
+const originalCountdownUpdate = window.updateCountdown;
+if (originalCountdownUpdate) {
+  window.updateCountdown = function() {
+    originalCountdownUpdate();
+    
+    // Check if birthday arrived
+    const days = document.querySelector('.countdown-number');
+    if (days && days.textContent === '0') {
+      releaseBalloons();
+      lightBirthdayCake();
+      toggleSuperPartyMode();
+    }
+  };
+}
+
+// Initialize party features
+setTimeout(() => {
+  initScrollAnimations();
+  
+  // Add shimmer to headings
+  document.querySelectorAll('h1').forEach(h1 => {
+    if (!h1.classList.contains('shimmer-text')) {
+      h1.classList.add('shimmer-text');
+    }
+  });
+  
+  // Add neon glow to buttons
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.classList.add('neon-glow');
+  });
+  
+  // Celebrate cards on hover
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      if (Math.random() > 0.7) {
+        celebrateElement(card);
+      }
+    });
+  });
+  
+}, 1000);
+
+// Keyboard shortcuts for party effects
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'b' || e.key === 'B') {
+    releaseBalloons();
+  }
+  if (e.key === 'c' || e.key === 'C') {
+    lightBirthdayCake();
+  }
+  if (e.key === 'p' || e.key === 'P') {
+    toggleSuperPartyMode();
+  }
+  if (e.key === 'f' || e.key === 'F') {
+    createFireworkBurst(window.innerWidth / 2, window.innerHeight / 2);
+  }
 });
 
