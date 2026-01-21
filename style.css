@@ -10977,3 +10977,217 @@ body {
 .duration-slow { animation-duration: 1s; }
 .duration-slower { animation-duration: 2s; }
 
+
+/* ==================== 3D PHOTO CUBE (ADVANCED) ==================== */
+.cube-container {
+  width: 200px;
+  height: 200px;
+  perspective: 1000px;
+  margin: 50px auto;
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .cube-container {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 40px auto;
+  }
+}
+
+.photo-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spinCube 20s infinite linear;
+  cursor: grab;
+}
+
+.photo-cube:active {
+  cursor: grabbing;
+  animation-play-state: paused;
+}
+
+.cube-face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.cube-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front  { transform: rotateY(0deg) translateZ(100px); }
+.back   { transform: rotateY(180deg) translateZ(100px); }
+.right  { transform: rotateY(90deg) translateZ(100px); }
+.left   { transform: rotateY(-90deg) translateZ(100px); }
+.top    { transform: rotateX(90deg) translateZ(100px); }
+.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+@keyframes spinCube {
+  from { transform: rotateX(-15deg) rotateY(0deg); }
+  to { transform: rotateX(-15deg) rotateY(360deg); }
+}
+
+/* ==================== VOICE CONTROL FAB ==================== */
+.voice-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53); /* Vibrant Orange-Red */
+  color: white;
+  border: none;
+  font-size: 24px;
+  box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.voice-fab:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6);
+}
+
+.voice-fab:active {
+  transform: scale(0.9);
+}
+
+.voice-fab.listening {
+  animation: pulseListen 1.5s infinite;
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+@keyframes pulseListen {
+  0% { box-shadow: 0 0 0 0 rgba(240, 147, 251, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(240, 147, 251, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(240, 147, 251, 0); }
+}
+
+/* ==================== VOICE OVERLAY UI ==================== */
+.voice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(15px);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.voice-content {
+  text-align: center;
+  color: white;
+}
+
+.voice-visualizer {
+  display: flex;
+  gap: 8px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.v-bar {
+  width: 8px;
+  height: 20px;
+  background: linear-gradient(to top, #4facfe, #00f2fe);
+  border-radius: 99px;
+  animation: soundWave 0.5s ease-in-out infinite;
+}
+
+.v-bar:nth-child(odd) { animation-duration: 0.4s; }
+.v-bar:nth-child(2) { animation-duration: 0.6s; }
+.v-bar:nth-child(4) { animation-duration: 0.7s; }
+
+@keyframes soundWave {
+  0%, 100% { height: 20px; opacity: 0.5; }
+  50% { height: 60px; opacity: 1; }
+}
+
+#voice-status {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.voice-command-text {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  font-style: italic;
+  min-height: 2rem;
+}
+
+.close-voice {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.close-voice:hover { opacity: 1; transform: scale(1.1); }
+
+/* ==================== AI SCANNING EFFECT ==================== */
+.ai-scanning {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-scanning::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: scan 1s linear infinite;
+}
+
+@keyframes scan {
+  from { left: -100%; }
+  to { left: 200%; }
+}
+
+.ai-terminal {
+  font-family: 'Courier New', monospace;
+  background: #000;
+  color: #0f0;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  margin-top: 15px;
+  min-height: 60px;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+}
